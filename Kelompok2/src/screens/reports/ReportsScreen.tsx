@@ -11,6 +11,7 @@ import { clampPercent } from '@/utils/service';
 import { AppText, Badge, Button, IconButton } from '@/components/atoms';
 import { AppHeader } from '@/components/organisms';
 import { EksporSheet } from '@/components/laporan/DokumenSheets';
+import { LaporanAiSheet } from '@/components/laporan/LaporanAiSheet';
 import { PeriodeSheet, ValidasiKategoriSheet } from '@/components/laporan/LaporanSheets';
 
 // ───────────────────────── Cincin progres ─────────────────────────
@@ -407,6 +408,7 @@ export function ReportsScreen({ onOpenRepertorium, onOpenPratinjau }: ReportsScr
   const [periodeOpen, setPeriodeOpen] = useState(false);
   const [validasiOpen, setValidasiOpen] = useState(false);
     const [eksporOpen, setEksporOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
 
   const openValidasi = () => setValidasiOpen(true);
 
@@ -450,6 +452,9 @@ export function ReportsScreen({ onOpenRepertorium, onOpenPratinjau }: ReportsScr
         <View style={styles.cta}>
           <Button label="Selesaikan Validasi" icon="eye-outline" compact onPress={openValidasi} />
         </View>
+        <View style={styles.cta}>
+          <Button label="Ringkasan AI" variant="outline" icon="sparkles-outline" compact onPress={() => setAiOpen(true)} />
+        </View>
 
         <DokumenCard onPratinjau={onOpenPratinjau} onEkspor={() => setEksporOpen(true)} />
         <RepertoriumLink jumlah={aktaPeriode.length} onPress={onOpenRepertorium} />
@@ -458,6 +463,7 @@ export function ReportsScreen({ onOpenRepertorium, onOpenPratinjau }: ReportsScr
       <PeriodeSheet visible={periodeOpen} onClose={() => setPeriodeOpen(false)} />
       <ValidasiKategoriSheet visible={validasiOpen} onClose={() => setValidasiOpen(false)} />
       <EksporSheet visible={eksporOpen} onClose={() => setEksporOpen(false)} />
+      <LaporanAiSheet visible={aiOpen} onClose={() => setAiOpen(false)} />
     </View>
   );
 }

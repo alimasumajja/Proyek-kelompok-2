@@ -50,6 +50,7 @@
     "start": "expo start",
     "start:dev": "expo start --dev-client",
     "test:oauth": "node --test scripts/oauth.test.cjs",
+    "test:ai": "node --test scripts/ai-core.test.mts scripts/ai-riwayat.test.mts",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
