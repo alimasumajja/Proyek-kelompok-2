@@ -54,6 +54,7 @@
     "start:dev": "expo start --dev-client",
     "test:oauth": "node --test scripts/oauth.test.cjs",
     "test:forecast": "node --test scripts/weekly-forecast.test.cjs",
+    "test:build": "node --test scripts/build-deploy.test.cjs",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",

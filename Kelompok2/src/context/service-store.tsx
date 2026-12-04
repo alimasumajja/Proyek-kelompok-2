@@ -27,6 +27,7 @@ import {
 import { progressForStage } from "@/utils/service-workflow";
 import { NO_DUE_DATE } from "@/utils/service";
 import { normalizeServiceTypeName, validateServiceTypeName } from "@/utils/service-types";
+import { formatServerError } from "@/utils/network-error";
 
 function inferNotificationTone(title: string, body: string): NotificationTone {
   const text = `${title} ${body}`.toLowerCase();
@@ -181,7 +182,8 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
         .order("created_at", { ascending: false });
 
       if (error) {
-        setServicesError(error.message);
+        console.warn("[service-store] refreshServices gagal:", error.message);
+        setServicesError(formatServerError(error, "Gagal memuat layanan."));
         return false;
       }
 
@@ -287,7 +289,8 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
       setServices(mapped);
       return true;
     } catch (error) {
-      setServicesError(error instanceof Error ? error.message : "Gagal memuat layanan.");
+      console.warn("[service-store] refreshServices exception:", error);
+      setServicesError(formatServerError(error, "Gagal memuat layanan."));
       return false;
     } finally {
       setServicesLoading(false);
@@ -298,57 +301,68 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
     setServiceTypesLoading(true);
     setServiceTypesError(null);
 
-    const { data, error } = await supabase.from("service_types").select("id, name, description, is_active, allows_registration_skip").order("name", { ascending: true });
+    try {
+      const { data, error } = await supabase.from("service_types").select("id, name, description, is_active, allows_registration_skip").order("name", { ascending: true });
 
-    if (error) {
-      setServiceTypesError(error.message);
+      if (error) {
+        console.warn("[service-store] refreshServiceTypes gagal:", error.message);
+        setServiceTypesError(formatServerError(error, "Gagal memuat jenis layanan."));
+        return;
+      }
+
+      const mappedTypes: ServiceType[] = (data ?? []).map((item) => ({
+        id: item.id,
+        name: item.name,
+        active: item.is_active,
+        description: item.description,
+        allowsRegistrationSkip: item.allows_registration_skip,
+      }));
+
+      setServiceTypes(mappedTypes);
+    } catch (error) {
+      console.warn("[service-store] refreshServiceTypes exception:", error);
+      setServiceTypesError(formatServerError(error, "Gagal memuat jenis layanan."));
+    } finally {
       setServiceTypesLoading(false);
-      return;
     }
-
-    const mappedTypes: ServiceType[] = (data ?? []).map((item) => ({
-      id: item.id,
-      name: item.name,
-      active: item.is_active,
-      description: item.description,
-      allowsRegistrationSkip: item.allows_registration_skip,
-    }));
-
-    setServiceTypes(mappedTypes);
-    setServiceTypesLoading(false);
   }, []);
 
   const refreshActiveStaff = useCallback(async () => {
     setStaffLoading(true);
     setStaffError(null);
 
-    const { data, error } = await supabase.from("profiles").select("id, full_name").eq("role", "staff").eq("is_active", true).order("full_name", { ascending: true });
+    try {
+      const { data, error } = await supabase.from("profiles").select("id, full_name").eq("role", "staff").eq("is_active", true).order("full_name", { ascending: true });
 
-    if (error) {
-      setStaffError(error.message);
+      if (error) {
+        console.warn("[service-store] refreshActiveStaff gagal:", error.message);
+        setStaffError(formatServerError(error, "Gagal memuat daftar staf."));
+        return;
+      }
+
+      setActiveStaff(
+        (data ?? []).map((profile) => {
+          const name = profile.full_name?.trim() || "Staf tanpa nama";
+          const initials = name
+            .split(/\s+/)
+            .map((part: string) => part[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase();
+
+          return {
+            id: profile.id,
+            name,
+            initials,
+          };
+        }),
+      );
+    } catch (error) {
+      console.warn("[service-store] refreshActiveStaff exception:", error);
+      setStaffError(formatServerError(error, "Gagal memuat daftar staf."));
+    } finally {
       setStaffLoading(false);
-      return;
     }
-
-    setActiveStaff(
-      (data ?? []).map((profile) => {
-        const name = profile.full_name?.trim() || "Staf tanpa nama";
-        const initials = name
-          .split(/\s+/)
-          .map((part: string) => part[0])
-          .slice(0, 2)
-          .join("")
-          .toUpperCase();
-
-        return {
-          id: profile.id,
-          name,
-          initials,
-        };
-      }),
-    );
-
-    setStaffLoading(false);
   }, []);
 
   const refreshNotifications = useCallback(async (): Promise<void> => {
@@ -362,7 +376,8 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
         .order("created_at", { ascending: false });
 
       if (error) {
-        setNotificationsError(error.message);
+        console.warn("[service-store] refreshNotifications gagal:", error.message);
+        setNotificationsError(formatServerError(error, "Gagal memuat notifikasi."));
         return;
       }
 
@@ -381,7 +396,8 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
 
       setNotifications(mapped);
     } catch (err) {
-      setNotificationsError(err instanceof Error ? err.message : "Gagal memuat notifikasi.");
+      console.warn("[service-store] refreshNotifications exception:", err);
+      setNotificationsError(formatServerError(err, "Gagal memuat notifikasi."));
     } finally {
       setNotificationsLoading(false);
     }
@@ -497,25 +513,38 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
         Tinggi: "high",
       };
 
-      const { data, error } = await supabase.rpc("create_service", {
-        p_service_type_id: serviceType.id,
-        p_client_name: input.clientName.trim(),
-        p_client_contact: input.clientContact || null,
-        p_description: input.description || null,
-        p_received_date: toLocalDate(input.receivedDate),
-        p_priority: priorityMap[input.priority],
-        p_target_date: input.dueDate ? toLocalDate(input.dueDate) : null,
-        p_responsible_id: input.isNotaris
-          ? input.assignedStaff.id
-          : null,
-        p_support_ids: [],
-      });
-
-      if (error) {
-        throw new Error(error.message);
+      let data: unknown;
+      let error: { message?: string } | null = null;
+      try {
+        const response = await supabase.rpc("create_service", {
+          p_service_type_id: serviceType.id,
+          p_client_name: input.clientName.trim(),
+          p_client_contact: input.clientContact || null,
+          p_description: input.description || null,
+          p_received_date: toLocalDate(input.receivedDate),
+          p_priority: priorityMap[input.priority],
+          p_target_date: input.dueDate ? toLocalDate(input.dueDate) : null,
+          p_responsible_id: input.isNotaris
+            ? input.assignedStaff.id
+            : null,
+          p_support_ids: [],
+        });
+        data = response.data;
+        error = response.error;
+      } catch (err) {
+        console.warn("[service-store] create_service exception:", err);
+        throw new Error(formatServerError(err, "Gagal menambahkan layanan."));
       }
 
-      const result = Array.isArray(data) ? data[0] : data;
+      if (error) {
+        console.warn("[service-store] create_service gagal:", error.message);
+        throw new Error(formatServerError(error, "Gagal menambahkan layanan."));
+      }
+
+      const result = (Array.isArray(data) ? data[0] : data) as
+        | { service_id?: string; service_number?: string }
+        | null
+        | undefined;
 
       if (!result?.service_id || !result?.service_number) {
         throw new Error("Server tidak mengembalikan data layanan yang valid.");
@@ -704,20 +733,26 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
       const changeType =
         actionKind === "repeat" ? "repeat" : actionKind === "skip" ? "skip" : "normal";
 
-      const { error } = await supabase.rpc("change_service_stage", {
-        p_service_id: serviceId,
-        p_to_stage: toStage,
-        p_change_type: changeType,
-        p_reason: reason?.trim() || null,
-      });
+      try {
+        const { error } = await supabase.rpc("change_service_stage", {
+          p_service_id: serviceId,
+          p_to_stage: toStage,
+          p_change_type: changeType,
+          p_reason: reason?.trim() || null,
+        });
 
-      if (error) {
-        return { ok: false, error: error.message };
+        if (error) {
+          console.warn("[service-store] change_service_stage gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal mengubah tahap layanan.") };
+        }
+
+        await refreshServices();
+        await fetchServiceDetails(serviceId);
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] change_service_stage exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal mengubah tahap layanan.") };
       }
-
-      await refreshServices();
-      await fetchServiceDetails(serviceId);
-      return { ok: true };
     },
     [refreshServices, fetchServiceDetails]
   );
@@ -731,19 +766,25 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
       const toLocalDate = (date: Date) =>
         [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
 
-      const { error } = await supabase.rpc("update_service_assignment", {
-        p_service_id: serviceId,
-        p_responsible_id: responsibleId,
-        p_target_date: targetDate ? toLocalDate(targetDate) : null,
-      });
+      try {
+        const { error } = await supabase.rpc("update_service_assignment", {
+          p_service_id: serviceId,
+          p_responsible_id: responsibleId,
+          p_target_date: targetDate ? toLocalDate(targetDate) : null,
+        });
 
-      if (error) {
-        return { ok: false, error: error.message };
+        if (error) {
+          console.warn("[service-store] update_service_assignment gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal memperbarui penugasan.") };
+        }
+
+        await refreshServices();
+        await fetchServiceDetails(serviceId);
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] update_service_assignment exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal memperbarui penugasan.") };
       }
-
-      await refreshServices();
-      await fetchServiceDetails(serviceId);
-      return { ok: true };
     },
     [refreshServices, fetchServiceDetails]
   );
@@ -754,19 +795,25 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
       status: "active" | "paused" | "completed" | "cancelled",
       reason?: string
     ): Promise<ActionResult> => {
-      const { error } = await supabase.rpc("set_service_status", {
-        p_service_id: serviceId,
-        p_status: status,
-        p_reason: reason?.trim() || null,
-      });
+      try {
+        const { error } = await supabase.rpc("set_service_status", {
+          p_service_id: serviceId,
+          p_status: status,
+          p_reason: reason?.trim() || null,
+        });
 
-      if (error) {
-        return { ok: false, error: error.message };
+        if (error) {
+          console.warn("[service-store] set_service_status gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal mengubah status layanan.") };
+        }
+
+        await refreshServices();
+        await fetchServiceDetails(serviceId);
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] set_service_status exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal mengubah status layanan.") };
       }
-
-      await refreshServices();
-      await fetchServiceDetails(serviceId);
-      return { ok: true };
     },
     [refreshServices, fetchServiceDetails]
   );
@@ -781,32 +828,42 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
         return { ok: false, error: "Isi catatan tidak boleh kosong." };
       }
 
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData?.user) {
-        return { ok: false, error: "Akun belum login atau sesi telah berakhir." };
+      try {
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError || !userData?.user) {
+          if (userError) {
+            console.warn("[service-store] addNote getUser gagal:", userError.message);
+            return { ok: false, error: formatServerError(userError, "Akun belum login atau sesi telah berakhir.") };
+          }
+          return { ok: false, error: "Akun belum login atau sesi telah berakhir." };
+        }
+
+        const categoryMap: Record<NoteCategory, string> = {
+          "Pembaruan Progres": "progress_update",
+          Kendala: "obstacle",
+          Instruksi: "instruction",
+          "Catatan Klien": "client_note",
+          "Catatan Internal": "internal_note",
+        };
+
+        const { error } = await supabase.from("service_notes").insert({
+          service_id: serviceId,
+          author_id: userData.user.id,
+          category: categoryMap[note.category] ?? "progress_update",
+          body: text,
+        });
+
+        if (error) {
+          console.warn("[service-store] addNote gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal menyimpan catatan.") };
+        }
+
+        await fetchServiceDetails(serviceId);
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] addNote exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal menyimpan catatan.") };
       }
-
-      const categoryMap: Record<NoteCategory, string> = {
-        "Pembaruan Progres": "progress_update",
-        Kendala: "obstacle",
-        Instruksi: "instruction",
-        "Catatan Klien": "client_note",
-        "Catatan Internal": "internal_note",
-      };
-
-      const { error } = await supabase.from("service_notes").insert({
-        service_id: serviceId,
-        author_id: userData.user.id,
-        category: categoryMap[note.category] ?? "progress_update",
-        body: text,
-      });
-
-      if (error) {
-        return { ok: false, error: error.message };
-      }
-
-      await fetchServiceDetails(serviceId);
-      return { ok: true };
     },
     [fetchServiceDetails]
   );
@@ -825,35 +882,41 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
 
       const normalizedName = normalizeServiceTypeName(name);
 
-      const { data, error } = await supabase
-        .from("service_types")
-        .insert({
-          name: normalizedName,
-          is_active: true,
-          allows_registration_skip: false,
-        })
-        .select("id, name, description, is_active, allows_registration_skip")
-        .single();
+      try {
+        const { data, error } = await supabase
+          .from("service_types")
+          .insert({
+            name: normalizedName,
+            is_active: true,
+            allows_registration_skip: false,
+          })
+          .select("id, name, description, is_active, allows_registration_skip")
+          .single();
 
-      if (error) {
-        if (error.code === "23505") {
-          return { ok: false, error: "Nama jenis layanan sudah digunakan." };
+        if (error) {
+          if (error.code === "23505") {
+            return { ok: false, error: "Nama jenis layanan sudah digunakan." };
+          }
+
+          console.warn("[service-store] addServiceType gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal menambahkan jenis layanan.") };
         }
 
-        return { ok: false, error: error.message };
+        const created: ServiceType = {
+          id: data.id,
+          name: data.name,
+          active: data.is_active,
+          description: data.description,
+          allowsRegistrationSkip: data.allows_registration_skip,
+        };
+
+        setServiceTypes((prev) => [...prev, created].sort((a, b) => a.name.localeCompare(b.name)));
+
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] addServiceType exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal menambahkan jenis layanan.") };
       }
-
-      const created: ServiceType = {
-        id: data.id,
-        name: data.name,
-        active: data.is_active,
-        description: data.description,
-        allowsRegistrationSkip: data.allows_registration_skip,
-      };
-
-      setServiceTypes((prev) => [...prev, created].sort((a, b) => a.name.localeCompare(b.name)));
-
-      return { ok: true };
     },
     [serviceTypes],
   );
@@ -873,62 +936,74 @@ export function ServiceStoreProvider({ children }: { children: React.ReactNode }
 
       const normalizedName = normalizeServiceTypeName(name);
 
-      const { data, error } = await supabase.from("service_types").update({ name: normalizedName }).eq("id", id).select("id, name, description, is_active, allows_registration_skip").single();
+      try {
+        const { data, error } = await supabase.from("service_types").update({ name: normalizedName }).eq("id", id).select("id, name, description, is_active, allows_registration_skip").single();
 
-      if (error) {
-        if (error.code === "23505") {
-          return { ok: false, error: "Nama jenis layanan sudah digunakan." };
+        if (error) {
+          if (error.code === "23505") {
+            return { ok: false, error: "Nama jenis layanan sudah digunakan." };
+          }
+
+          console.warn("[service-store] renameServiceType gagal:", error.message);
+          return { ok: false, error: formatServerError(error, "Gagal mengubah nama jenis layanan.") };
         }
 
-        return { ok: false, error: error.message };
+        setServiceTypes((prev) =>
+          prev
+            .map((type) =>
+              type.id === id
+                ? {
+                    id: data.id,
+                    name: data.name,
+                    active: data.is_active,
+                    description: data.description,
+                    allowsRegistrationSkip: data.allows_registration_skip,
+                  }
+                : type,
+            )
+            .sort((a, b) => a.name.localeCompare(b.name)),
+        );
+
+        // Sinkronkan label pada data layanan lokal yang masih memakai nama lama.
+        setServices((prev) => prev.map((service) => (service.serviceType === target.name ? { ...service, serviceType: data.name } : service)));
+
+        return { ok: true };
+      } catch (err) {
+        console.warn("[service-store] renameServiceType exception:", err);
+        return { ok: false, error: formatServerError(err, "Gagal mengubah nama jenis layanan.") };
       }
-
-      setServiceTypes((prev) =>
-        prev
-          .map((type) =>
-            type.id === id
-              ? {
-                  id: data.id,
-                  name: data.name,
-                  active: data.is_active,
-                  description: data.description,
-                  allowsRegistrationSkip: data.allows_registration_skip,
-                }
-              : type,
-          )
-          .sort((a, b) => a.name.localeCompare(b.name)),
-      );
-
-      // Sinkronkan label pada data layanan lokal yang masih memakai nama lama.
-      setServices((prev) => prev.map((service) => (service.serviceType === target.name ? { ...service, serviceType: data.name } : service)));
-
-      return { ok: true };
     },
     [serviceTypes],
   );
 
   const setServiceTypeActive = useCallback(async (id: string, active: boolean): Promise<ActionResult> => {
-    const { data, error } = await supabase.from("service_types").update({ is_active: active }).eq("id", id).select("id, name, description, is_active, allows_registration_skip").single();
+    try {
+      const { data, error } = await supabase.from("service_types").update({ is_active: active }).eq("id", id).select("id, name, description, is_active, allows_registration_skip").single();
 
-    if (error) {
-      return { ok: false, error: error.message };
+      if (error) {
+        console.warn("[service-store] setServiceTypeActive gagal:", error.message);
+        return { ok: false, error: formatServerError(error, "Gagal mengubah status jenis layanan.") };
+      }
+
+      setServiceTypes((prev) =>
+        prev.map((type) =>
+          type.id === id
+            ? {
+                id: data.id,
+                name: data.name,
+                active: data.is_active,
+                description: data.description,
+                allowsRegistrationSkip: data.allows_registration_skip,
+              }
+            : type,
+        ),
+      );
+
+      return { ok: true };
+    } catch (err) {
+      console.warn("[service-store] setServiceTypeActive exception:", err);
+      return { ok: false, error: formatServerError(err, "Gagal mengubah status jenis layanan.") };
     }
-
-    setServiceTypes((prev) =>
-      prev.map((type) =>
-        type.id === id
-          ? {
-              id: data.id,
-              name: data.name,
-              active: data.is_active,
-              description: data.description,
-              allowsRegistrationSkip: data.allows_registration_skip,
-            }
-          : type,
-      ),
-    );
-
-    return { ok: true };
   }, []);
 
   const deleteServiceType = useCallback(
