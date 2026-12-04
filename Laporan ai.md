@@ -144,18 +144,18 @@ Selama pengujian APK *preview* di perangkat Android nyata, ditemukan dan diperba
 
 Alur pengujian di perangkat Android nyata (build `58425046`):
 1. **Kondisi online:** buka **Prediksi Akta AI (On-Device)** → status menunjukkan **`TFLite On-Device · Siap`** → tekan **Sinkron Data** untuk menarik 4 minggu penuh terakhir (sekaligus menyimpan cache lokal) atau masukkan angka → tekan **Hitung Prediksi**.
-![Simulasi prediksi online](<Prediksi_Akta_Online.gif>)
+![Simulasi prediksi online](<docs/media/ai/Prediksi_Akta_Online.gif>)
 2. **Kondisi koneksi terputus saat sudah di dalam aplikasi (simulasi sinyal hilang/lambat via mode pesawat):** saat pengguna sudah masuk ke dalam aplikasi lalu mengaktifkan **mode pesawat** untuk mensimulasikan jaringan hilang atau tidak stabil, aplikasi tetap berjalan normal tanpa *crash* maupun pop-up galat jaringan. Ketika fitur **Prediksi Akta AI (On-Device)** dibuka atau saat **Sinkron Data** gagal menjangkau server, status model tetap **`TFLite On-Device · Siap`**, tampilan memberi keterangan ringan bahwa perangkat sedang offline, dan pengguna tetap dapat langsung menghitung prediksi memakai **cache Repertorium lokal** terakhir maupun input manual/contoh dengan hasil, perbandingan `Naive`/`MA-4`, dan latensi (`ms`) yang diproses sepenuhnya di perangkat.
-![Simulasi sinyal hilang di dalam aplikasi (mode pesawat)](<Prediksi_Akta_Koneksi_Terputus.gif>)
+![Simulasi sinyal hilang di dalam aplikasi (mode pesawat)](<docs/media/ai/Prediksi_Akta_Koneksi_Terputus.gif>)
 3. **Kondisi offline (mode pesawat aktif, Wi-Fi mati):** tutup dan buka kembali aplikasi → tidak ada pop-up galat jaringan → buka **Prediksi Akta AI (On-Device)** → model `.tflite` tetap dimuat dari perangkat (`TFLite On-Device · Siap`) → tekan **Pakai Cache** atau **Contoh** → tekan **Hitung Prediksi** → hasil prediksi, perbandingan `Naive`/`MA-4`, dan latensi (`ms`) tetap muncul secara lokal tanpa internet.
-![Simulasi prediksi offline (mode pesawat)](<Prediksi_Akta_Offline.gif>)
+![Simulasi prediksi offline (mode pesawat)](<docs/media/ai/Prediksi_Akta_Offline.gif>)
 
 
 ### 5.4 Penerapan pada Fitur Laporan (Ringkasan AI)
 
 Alur: tab Laporan, tombol "Ringkasan AI", lalu "Buat Ringkasan". Hasil tampil berlabel "Draf AI" dan dapat disunting, disalin, atau dibuat ulang.
 
-![Ringkasan AI pada fitur laporan](<ai laporan.gif>)
+![Ringkasan AI pada fitur laporan](<docs/media/ai/ai laporan.gif>)
 
 ---
 

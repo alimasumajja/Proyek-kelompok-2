@@ -19,7 +19,7 @@ Pada tugas ini, data aplikasi NotarisAI yang sebelumnya berupa data dummy lokal 
 
 Bukti:
 - EXPO_PUBLIC_SUPABASE_URL=https://krzyuwzyuzlmvsgdfzij.supabase.co
-- Dashboard Supabase yang menunjukkan proyek aktif: ![alt text](image-8.png)
+- Dashboard Supabase yang menunjukkan proyek aktif: ![alt text](docs/media/pertemuan-9/image-8.png)
 
 ---
 
@@ -54,11 +54,11 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 
-![alt text](image-9.png)
+![alt text](docs/media/pertemuan-9/image-9.png)
 
 **Alur tambah staf dan nonaktif staf:**
 
-![alt text](tambah-nonaktif-staf.gif)
+![alt text](docs/media/pertemuan-9/tambah-nonaktif-staf.gif)
 
 ### 4.2 `service_types` ###
 
@@ -66,11 +66,11 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 
-![alt text](image-10.png)
+![alt text](docs/media/pertemuan-9/image-10.png)
 
 **Alur tambah, ubah, dan nonaktifkan:**
 
-![alt text](jenis-layanan.gif)
+![alt text](docs/media/pertemuan-9/jenis-layanan.gif)
 
 
 ### 4.3 `services` dan `service_members`
@@ -79,13 +79,13 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 1. tabel services
-![alt text](image-11.png)
+![alt text](docs/media/pertemuan-9/image-11.png)
 
 2. tabel service_member
-![alt text](image-12.png)
+![alt text](docs/media/pertemuan-9/image-12.png)
 
 **Alur tambah layanan:**
-![alt text](tambah-layanan-2.gif)
+![alt text](docs/media/pertemuan-9/tambah-layanan-2.gif)
 
 
 ### 4.4 `akta`
@@ -94,11 +94,11 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 
-![alt text](image-13.png)
+![alt text](docs/media/pertemuan-9/image-13.png)
 
 **Alur tambah akta:**
 
-![alt text](tambah-akta.gif)
+![alt text](docs/media/pertemuan-9/tambah-akta.gif)
 
 
 ### 4.5 `konfirmasi_kategori`
@@ -107,11 +107,11 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 
-![alt text](image-14.png)
+![alt text](docs/media/pertemuan-9/image-14.png)
 
 **Alur di aplikasi:**
 
-![alt text](konfirmasi-kategori.gif)
+![alt text](docs/media/pertemuan-9/konfirmasi-kategori.gif)
 
 ### 4.6 `laporan_periode` dan `laporan_snapshot`
 
@@ -119,14 +119,14 @@ Setiap bagian menampilkan contoh isi tabel di Supabase dan GIF alur di aplikasi 
 
 **data:**
 1. laporan_periode
-![alt text](image-15.png)
+![alt text](docs/media/pertemuan-9/image-15.png)
 2. laporan_snapshot
 ![Tabel laporan_snapshot](docs/integrasi-db/img/tabel-laporan-snapshot.png)
 
 **Alur setujui laporan:**
 
-![alt text](laporan-periode.gif)
+![alt text](docs/media/pertemuan-9/laporan-periode.gif)
 
 **Alur minta revisi:**
 
-![alt text](laporan-revisi.gif)
+![alt text](docs/media/pertemuan-9/laporan-revisi.gif)

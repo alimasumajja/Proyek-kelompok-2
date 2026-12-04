@@ -10,13 +10,14 @@
 1. PM membuat repository dan invite member
 2. konfirmasi Bukti
 
-![alt text](image.png)
+![alt text](docs/media/progres/image.png)
+
 3. PM membuat inisiasi Proyek
+
 4. Konfirmasi Bukti
 
 
-<img src = "Recording.gif" width = "25%">
-
+![alt text](docs/media/progres/Recording.gif)
 
 npx create-expo-app@latest
 
@@ -25,26 +26,26 @@ Tugas Member:
 2. Bukti konfirmasi
 
 Noval
-![alt text](image-1.png)
+![alt text](docs/media/progres/image-1.png)
 
 3. clone Proyek
 4. Bukti konfirmasi
 
 Noval
-![alt text](image-2.png)
+![alt text](docs/media/progres/image-2.png)
 
 Avis
 1. accept invite
 2. Bukti konfirmasi
 
 Avis
-![alt text](<Cuplikan layar 2026-10-06 190711.png>)
+![alt text](<docs/media/progres/Cuplikan layar 2026-10-06 190711.png>)
 
 3. clone Proyek
 4. Bukti konfirmasi
 
 Avis
-![alt text](image-3.png)
+![alt text](docs/media/progres/image-3.png)
 
 
 Tamam
@@ -52,13 +53,13 @@ Tamam
 2. Bukti konfirmasi
 
 Tamam
-![alt text](accept_amam.png)
+![alt text](docs/media/progres/accept_amam.png)
 
 3. clone Proyek
 4. Bukti konfirmasi
 
 Tamam
-![alt text](image-5.png)
+![alt text](docs/media/progres/image-5.png)
 
 
 aji
@@ -66,13 +67,13 @@ aji
 2. Bukti konfirmasi
 
 aji
-![alt text](<Screenshot 2026-10-06 231427.png>)
+![alt text](<docs/media/progres/Screenshot 2026-10-06 231427.png>)
 
 3. clone proyek
 4. Bukti konfirmasi
 
 aji
-![alt text](image-4.png)
+![alt text](docs/media/progres/image-4.png)
 
 
 Tugas Bersama:
@@ -184,9 +185,10 @@ Narasumber: Fx Danu Getar Pranaya
 Metode: Google Meet / online
 Tujuan: Mengidentifikasi kebutuhan Pengguna 
 Bukti:
+![alt text](docs/media/progres/image-6.png)
 
-<img src= "image-6.png" width = "20%">
-<img src= "image-7.png" width = "15%">
+![alt text](docs/media/progres/image-7.png)
+
 
 ### Temuan ###
 Berdasarkan Hasil wawancara kami menemukan temuan:
@@ -216,24 +218,24 @@ Pembagian tugas pengerjaan dilakukan secara diskusi bersama, halaman layar melip
 ## Progres Layar Halaman ##
 1. Halaman Login (Ali)
 
-<img src = "login.gif" width = "25%">
+![alt text](docs/media/progres/login.gif)
 
 2. Halaman Home/Dashboard (Noval)
 
-<img src = "Dashboard-Home.gif" width = "25%">
+![alt text](docs/media/progres/Dashboard-Home.gif)
 
 3. Halaman Layanan (Noval)
 
-<img src = "layanan.gif" width = "25%">
+![alt text](docs/media/progres/Layanan.gif)
 
 4. Halaman Tambah layanan (Aji)
 
-<img src = "Tambah layanan.gif" width = "25%">
+![alt text](docs/media/progres/Tambah-layanan.gif)
 
 5. Halaman Laporan (Tamam)
 
-<img src = "laporan.gif" width = "25%">
+![alt text](docs/media/progres/laporan.gif)
 
 6. Halaman Profile (Avis)
 
-<img src = "profile.gif" width = "80%">
+![alt text](docs/media/progres/profile.gif)
