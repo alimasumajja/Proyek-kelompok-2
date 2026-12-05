@@ -81,12 +81,51 @@ Gunakan checklist ini setiap kali menguji **APK Preview Final** pada perangkat A
 - [ ] Pastikan perangkat memiliki waktu/tanggal yang benar (untuk validasi token OAuth & agregasi 4 minggu terakhir).
 
 ### 4.2 Pengujian Online (Data Real Kantor)
+---
 - [ ] **Login Email & Kata Sandi:** masuk sebagai akun **Notaris** aktif → diarahkan ke Dashboard Notaris; keluar lalu masuk sebagai **Staf** aktif → diarahkan ke Dashboard Staf (hanya melihat layanan yang ditugaskan).
+
+notaris
+
+![alt text](Login_notaris.gif)
+
+staf
+
+![alt text](login_staff.gif)
+---
 - [ ] **Login Google OAuth (APK):** masuk dengan email staf terdaftar → berhasil kembali ke aplikasi via `kelompok2://auth/callback`; uji batal OAuth → kembali ke Login tanpa spinner menggantung; uji akun Google tidak terdaftar → ditolak dengan pesan jelas.
+
+Login dengan Google Oauth
+
+![alt text](login_oauth.gif)
+
+uji batal
+
+![alt text](oauth_batal.gif)
+---
 - [ ] **Operasional Layanan:** buat layanan baru, buka Detail Layanan, ubah tahap (`change_service_stage`), tambah catatan (`service_notes`), cek durasi & audit log, cek Notifikasi Realtime.
+
+operasi layanan
+
+![alt text](operasional_layanan.gif)
+---
 - [ ] **Manajemen Jenis Layanan & Staf (Notaris):** tambah/ubah/nonaktifkan jenis layanan; cek daftar staf di Manajemen Staf.
+
+Manajemen jenis layanan
+
+![alt text](jenis_layanan.gif)
+---
 - [ ] **Laporan & Repertorium:** buka Repertorium, pratinjau laporan, ekspor, dan uji **Ringkasan AI** (cloud) menampilkan label **"Draf AI"** yang bisa disunting.
+
+repertorium dan laporan 
+
+![alt text](repertorium_laporan.gif)
+---
 - [ ] **Prediksi Akta AI On-Device (Online):** buka `/eksperimen-ai` → strip hijau **`TFLite On-Device · Siap (Online & Offline)`** → tekan **`Sinkron Data`** (mengambil 4 minggu penuh terakhir dari Repertorium + menyimpan cache lokal) → tekan **`Hitung Prediksi`** → cek hasil, badge **`TFLite`**, latensi (`ms`), serta perbandingan **`Naive`** & **`MA-4`**.
+
+Prediksi Akta AI (online)
+
+![alt text](Prediksi_online.gif)
+---
 
 ### 4.3 Pengujian Offline (Mode Pesawat + Wi-Fi Mati)
 - [ ] **Koneksi terputus di tengah sesi:** aktifkan Mode Pesawat + matikan Wi-Fi saat sudah login → tidak ada *crash* maupun pop-up galat jaringan otomatis.
