@@ -1,0 +1,93 @@
+{
+ "2026-01": {
+  "jumlahAkta": 4,
+  "perJenis": {
+   "Pendirian Perseroan Terbatas": 2,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 1,
+   "Pernyataan Keputusan Pemegang Saham": 1
+  }
+ },
+ "2026-02": {
+  "jumlahAkta": 2,
+  "perJenis": {
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 2
+  }
+ },
+ "2026-03": {
+  "jumlahAkta": 7,
+  "perJenis": {
+   "Pendirian Perseroan Terbatas": 3,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 3,
+   "Pendirian Perseroan Komanditer (CV)": 1
+  }
+ },
+ "2026-04": {
+  "jumlahAkta": 11,
+  "perJenis": {
+   "Personal Guarantee": 5,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 3,
+   "Pendirian Perseroan Terbatas": 2,
+   "Perubahan Anggaran Dasar CV": 1
+  }
+ },
+ "2026-05": {
+  "jumlahAkta": 9,
+  "perJenis": {
+   "Personal Guarantee": 3,
+   "Pendirian Perseroan Komanditer (CV)": 3,
+   "Pernyataan Keputusan Pemegang Saham Perseroan Perorangan": 1,
+   "Pendirian Perseroan Terbatas": 1,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 1
+  }
+ },
+ "2026-06": {
+  "jumlahAkta": 14,
+  "perJenis": {
+   "Pernyataan Keputusan Edaran Pemegang Saham Pengganti RUPS Tahunan TB 2025": 10,
+   "Personal Guarantee": 2,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 2
+  }
+ },
+ "2026-07": {
+  "jumlahAkta": 11,
+  "perJenis": {
+   "Pernyataan Keputusan Edaran Pemegang Saham Pengganti RUPS Tahunan TB 2025": 6,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 2,
+   "Pendirian Perseroan Terbatas": 2,
+   "Pendirian Perseroan Komanditer (CV)": 1
+  }
+ },
+ "2026-08": {
+  "jumlahAkta": 8,
+  "perJenis": {
+   "Pendirian Perseroan Terbatas": 2,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham Pengganti RUPS": 2,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 1,
+   "Personal Guarantee": 1,
+   "Perjanjian Kerjasama Pemilik Sarana Apotek dengan Apoteker Pengelola Apotek": 1,
+   "Pernyataan Keputusan Edaran Pemegang Saham Pengganti RUPS Tahunan TB 2025": 1
+  }
+ },
+ "2026-09": {
+  "jumlahAkta": 14,
+  "perJenis": {
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 4,
+   "Personal Guarantee": 4,
+   "Pendirian Perseroan Komanditer (CV)": 3,
+   "Pendirian Perseroan Terbatas": 2,
+   "Pernyataan Keputusan Edaran Pemegang Saham Pengganti RUPS Tahunan TB 2025": 1
+  }
+ },
+ "2026-10": {
+  "jumlahAkta": 34,
+  "perJenis": {
+   "Personal Guarantee": 27,
+   "Pernyataan Keputusan Edaran Pemegang Saham Pengganti RUPS Tahunan TB 2025": 2,
+   "Pernyataan Keputusan Sirkuler Pemegang Saham": 1,
+   "Pendirian Persekutuan Firma": 1,
+   "Perjanjian Kerjasama Operasi": 1,
+   "Pendirian Perseroan Terbatas": 1,
+   "Pendirian Perseroan Komanditer (CV)": 1
+  }
+ }
+}
