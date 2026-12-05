@@ -75,6 +75,10 @@ test('penolakan profil dibedakan dari pembatalan dan gangguan koneksi', () => {
   assert.equal(getAuthFeedback(new AuthFlowError('oauth_cancelled')).cancelled, true);
   assert.equal(getAuthFeedback({ code: 'access_denied' }).cancelled, undefined);
   assert.match(getAuthFeedback({ name: 'AuthRetryableFetchError' }).message, /koneksi internet/);
+  assert.match(
+    getAuthFeedback({ message: 'fetch failed: java.net.UnknownHostException: Unable to resolve host "example.supabase.co"' }).message,
+    /koneksi internet/,
+  );
   assert.match(getAuthFeedback({ code: 'invalid_credentials' }).message, /kata sandi/);
 });
 

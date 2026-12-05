@@ -55,7 +55,10 @@ export function getAuthFeedback(error: unknown): AuthFeedback {
     case 'request_timeout':
       return { title: 'Koneksi belum berhasil', message: 'Periksa koneksi internet Anda, lalu coba masuk lagi.' };
     default:
-      if (detail.name === 'AuthRetryableFetchError' || /network request failed|failed to fetch/i.test(detail.message ?? '')) {
+      if (
+        detail.name === 'AuthRetryableFetchError' ||
+        /network request failed|failed to fetch|fetch failed|unknownhostexception|unable to resolve host|err_network|timed out/i.test(detail.message ?? '')
+      ) {
         return { title: 'Koneksi belum berhasil', message: 'Periksa koneksi internet Anda, lalu coba masuk lagi.' };
       }
       return { title: 'Belum bisa masuk', message: 'Proses masuk belum berhasil. Silakan coba lagi. Jika tetap terjadi, hubungi Notaris kantor Anda.' };

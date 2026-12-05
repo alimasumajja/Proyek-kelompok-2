@@ -1,17 +1,28 @@
 {
+  "cli": {
+    "appVersionSource": "local"
+  },
   "build": {
-    "preview": {
-      "developmentClient": false,
-      "distribution": "internal",
-      "environment": "development",
-      "android": { "buildType": "apk" }
-    },
     "development": {
       "developmentClient": true,
       "distribution": "internal",
       "environment": "development",
       "android": {
         "buildType": "apk"
+      }
+    },
+    "preview": {
+      "developmentClient": false,
+      "distribution": "internal",
+      "environment": "development",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "environment": "production",
+      "android": {
+        "buildType": "app-bundle"
       }
     }
   }

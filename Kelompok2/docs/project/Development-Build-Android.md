@@ -11,8 +11,12 @@ di HP menggantikan Expo Go untuk pengujian OAuth, lalu memuat JavaScript dari Me
 - Redirect Supabase sudah diverifikasi lewat simulasi pembatalan OAuth:
   HTTP 302 kembali ke `kelompok2://auth/callback`; tidak mengubah konfigurasi atau data.
 - Expo SDK 58; paket `expo-dev-client` dipilih melalui `expo install`.
-- Profil EAS `development`: development client, distribusi internal, APK.
-- Android package: `id.notarisai.kelompok2`.
+- Profil EAS di `eas.json` mencakup 3 profil (`cli.appVersionSource: "local"`):
+  - `development`: development client, distribusi internal, APK (untuk Metro + modul native).
+  - `preview`: standalone APK (`developmentClient: false`, `distribution: "internal"`, `buildType: "apk"`) untuk demo & uji offline di perangkat nyata.
+  - `production`: AAB (`buildType: "app-bundle"`, `environment: "production"`) untuk persiapan Google Play Store.
+- Android package: `id.notarisai.kelompok2`, `version`: `1.0.0`, `android.versionCode`: `1`.
+- Catatan lingkungan lokal (audit 2026-12-04): laptop belum memasang Android Studio/SDK (`ANDROID_HOME` kosong) dan Java yang terpasang adalah `jdk-24` (bukan JDK 17), serta path kerja mengandung spasi (`notaris - Copy`), sehingga **EAS Build (cloud)** menjadi metode build utama yang direkomendasikan.
 - Scheme: `kelompok2`; redirect native: `kelompok2://auth/callback`.
 - Callback route memproses sesi dan memvalidasi profil kantor sebelum membuka Beranda.
 - Login web tetap kembali ke origin web; login Google di Expo Go menampilkan pesan
