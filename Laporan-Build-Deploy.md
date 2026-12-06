@@ -129,13 +129,37 @@ Prediksi Akta AI (online)
 
 ### 4.3 Pengujian Offline (Mode Pesawat + Wi-Fi Mati)
 - [ ] **Koneksi terputus di tengah sesi:** aktifkan Mode Pesawat + matikan Wi-Fi saat sudah login → tidak ada *crash* maupun pop-up galat jaringan otomatis.
+
+![alt text](pesawat_tengah.gif)
+---
 - [ ] **Cold start offline:** tutup paksa aplikasi, lalu buka kembali dalam Mode Pesawat → buka **Prediksi Akta AI (On-Device)** dari kartu utilitas di bawah form Login → status tetap **`TFLite On-Device · Siap`**.
+
+![alt text](ai_offline.gif)
+---
 - [ ] **Inferensi offline & batas keyakinan:** tekan **`Cache`** atau **`Contoh`** → tekan **`Hitung Prediksi`** → hasil identik dengan saat online, latensi lokal (`ms`). Ubah satu kolom menjadi `15` → peringatan **di luar rentang data latih (`> 11`)** muncul.
+
+offline
+
+![alt text](offline.gif)
+
+online
+
+![alt text](online.gif)
+---
 - [ ] **Kegagalan jujur fitur server saat offline:**
   - Coba **Login** saat mode pesawat → muncul pesan jelas *"Koneksi belum berhasil — Periksa koneksi internet Anda, lalu coba masuk lagi."* (tanpa stack trace / hostname Supabase).
+
+![alt text](pemberitahuan_offline.gif)
+
   - Coba **pull-to-refresh Layanan / Notifikasi** atau aksi tulis saat mode pesawat → muncul pesan jelas *"Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi."* tanpa crash.
+
+![alt text](layanan_offline.gif)
+
+---
 - [ ] **Cek Fallback (Expo Go / Web):** bila dijalankan di Expo Go atau Web, fitur AI secara jujur menampilkan **`Mode Fallback Lokal (On-Device)`** dan tidak mengklaim memakai TFLite native.
 
+![alt text](lokal_ai.gif)
+---
 ### 4.4 Bukti Dokumentasi UAS (Lampirkan Sebelum Pengumpulan)
 - [ ] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
 - [ ] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
