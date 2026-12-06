@@ -77,8 +77,35 @@ Gunakan checklist ini setiap kali menguji **APK Preview Final** pada perangkat A
 
 ### 4.1 Persiapan & Instal Bersih
 - [ ] **Uninstall versi lama NotarisAI** dari HP Android sebelum memasang APK baru (memastikan tidak ada cache/sesi lama yang menutupi bug).
+
+![alt text](install.jpeg)
+
 - [ ] Pastikan APK berasal dari commit `main` terbaru setelah semua pemeriksaan lokal (`tsc`, `expo lint`, `test:forecast`, `test:oauth`, `test:build`, `expo export --platform android`) lulus.
+
+pemeriksaan `tsc`,`expo lint`:
+
+![alt text](image-18.png)
+
+pemeriksaan `test:forecast`:
+
+![alt text](image-19.png)
+
+pemeriksaan `test:oauth`:
+
+![alt text](image-20.png)
+
+pemeriksaan `test:build`:
+
+![alt text](image-21.png)
+
+pemeriksaan `expo export --platform android`:
+
+![alt text](image-22.png)
+![alt text](image-23.png)
+
 - [ ] Pastikan perangkat memiliki waktu/tanggal yang benar (untuk validasi token OAuth & agregasi 4 minggu terakhir).
+
+![alt text](waktu.jpeg)
 
 ### 4.2 Pengujian Online (Data Real Kantor)
 ---
@@ -161,10 +188,29 @@ online
 ![alt text](lokal_ai.gif)
 ---
 ### 4.4 Bukti Dokumentasi UAS (Lampirkan Sebelum Pengumpulan)
-- [ ] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
-- [ ] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
-- [ ] **Bukti log perangkat (`adb logcat` / konsol / ringkasan tes lokal):** lampirkan cuplikan log saat model TFLite berhasil dimuat atau penanganan error offline.
+- [] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
+- [done] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
 
+![alt text](install.jpeg)
+
+cek koneksi:
+1. online
+
+![alt text](online.gif)
+![alt text](ujionline.gif)
+
+2. koneksi terputus
+![alt text](pesawat_tengah.gif)
+
+3. mode pesawat
+![alt text](pemberitahuan_offline.gif)
+
+- [] **Bukti log perangkat (`adb logcat` / konsol / ringkasan tes lokal):** lampirkan cuplikan log saat model TFLite berhasil dimuat atau penanganan error offline.
+
+![alt text](image-24.png)
+![alt text](image-25.png)
+![alt text](image-26.png)
+![alt text](image-27.png)
 > *Slot lampiran bukti tambahan (tangkapan layar Dashboard EAS & log APK final) dapat ditempelkan di sini setelah build APK final UAS selesai dijalankan.*
 
 ---
