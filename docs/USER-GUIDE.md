@@ -29,7 +29,7 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
    - 4.5 Tambah Layanan Baru (POV Notaris & POV Staf)
    - 4.6 Notifikasi (POV Notaris & POV Staf)
    - 4.7 Laporan, Repertorium, & Ringkasan AI
-   - 4.8 Prediksi Akta AI On-Device
+   - 4.8 Prediksi Akta Mingguan (AI On-Device)
    - 4.9 Profil & Keluar (POV Notaris & POV Staf)
 5. Troubleshooting
 6. FAQ
@@ -278,10 +278,11 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 - **Bila gagal:** Pastikan koneksi internet tersedia. Jika server tidak dapat dijangkau, aplikasi menampilkan pesan offline yang jelas. Coba kembali setelah koneksi pulih.
 - **Gambar:**
 
-  <img src="screenshot/09-laporan.jpg" alt="Repertorium dan Laporan NotarisAI" height="450" />  
+  <img src="screenshot/09-laporan.jpg" alt="Laporan dan Ringkasan AI NotarisAI" height="450" />  
+  <img src="screenshot/09b-repertorium.jpg" alt="Repertorium NotarisAI" height="450" />  
   *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
 
-### 4.8 Prediksi Akta AI On-Device
+### 4.8 Prediksi Akta Mingguan (AI On-Device)
 
 - **Tujuan:** Menghasilkan prediksi kebutuhan/volume akta menggunakan model TFLite yang berjalan langsung di perangkat (*on-device*).
 - **Prasyarat:** Gunakan APK Preview Final pada perangkat Android. Model `weekly-forecast.tflite` sudah dibundel di APK. Untuk mengambil data repertorium terbaru, perangkat perlu terhubung ke internet; inferensi dari data cache/contoh dapat dilakukan offline.
@@ -300,6 +301,10 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 - **Apa yang terlihat:** Status model menunjukkan **TFLite On-Device · Siap**; hasil prediksi menampilkan badge **TFLite**, latensi, dan pembanding Naive serta MA-4. Laporan pengujian juga mencatat peringatan jika nilai input berada di luar rentang data latih, misalnya nilai `15` ketika batas yang dilaporkan adalah `> 11`.
 - **Bila gagal:** Pastikan status model sudah **Siap**. Jika data terbaru belum tersedia saat offline, gunakan pilihan **Cache** atau **Contoh**. Jika indikator model tidak siap, catat pesan yang muncul dan laporkan kepada tim pengembang.
 - **Catatan:** Fitur prediksi ini berjalan lokal pada perangkat. Berbeda dari **Ringkasan AI Cloud** pada bagian Laporan yang memerlukan koneksi server.
+- **Gambar:**
+
+  <img src="screenshot/11-prediksi-akta-mingguan.jpg" alt="Prediksi Akta Mingguan AI On-Device" height="450" />  
+  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
 
 ### 4.9 Profil & Keluar (POV Notaris & POV Staf)
 
