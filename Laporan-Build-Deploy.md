@@ -54,7 +54,7 @@ Hasil audit langsung perangkat pengembangan (Windows, 4 Desember 2026) dibanding
 |---|---|---|---|
 | 2026-11-14 | `development` (APK) | [`8b21a43b-1da0-4c93-a895-8149ca1d7363`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/8b21a43b-1da0-4c93-a895-8149ca1d7363) | **FINISHED** — Teruji login Google OAuth (`kelompok2://auth/callback`) dan penolakan akun tidak terdaftar di HP Android nyata. |
 | 2026-11-28 | `preview` (APK) | [`58425046-9dfe-4ab2-9cea-4ad28e6a38b3`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/58425046-9dfe-4ab2-9cea-4ad28e6a38b3) | **FINISHED** — Teruji di HP Android nyata: model `weekly-forecast.tflite` (1.120 B) jalan lokal saat online, koneksi terputus, dan mode pesawat tanpa pop-up galat jaringan. |
-| *(Isi saat final)* | `preview` (APK Final UAS) | *(Lampirkan Build ID & link EAS final sebelum 7 Des)* | *(Verifikasi instal bersih akhir seluruh fitur)* |
+| 2026-12-05 | `preview` (APK Final UAS) | [`d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/d5f2f38d-1b99-4b14-9844-8bbe35d79cfc) | **Succeeded** — Build final dari `main` (`b7abc1c`, versi `1.0.0 (1)`, fingerprint `f66bbd4`); teruji instal bersih menyeluruh di HP Android nyata (seluruh fitur online, Ringkasan AI Cloud, mode pesawat, pesan offline jelas, dan TFLite on-device). |
 
 ### 3.2 Contoh Nyata Debugging dari Log di Perangkat (Satu Perubahan, Satu Tes Ulang)
 1. **Error runtime TFLite di APK Release awal (`ec5b5fed`):**
@@ -76,145 +76,144 @@ Hasil audit langsung perangkat pengembangan (Windows, 4 Desember 2026) dibanding
 Gunakan checklist ini setiap kali menguji **APK Preview Final** pada perangkat Android nyata:
 
 ### 4.1 Persiapan & Instal Bersih
-- [ ] **Uninstall versi lama NotarisAI** dari HP Android sebelum memasang APK baru (memastikan tidak ada cache/sesi lama yang menutupi bug).
+- [x] **Uninstall versi lama NotarisAI** dari HP Android sebelum memasang APK baru (memastikan tidak ada cache/sesi lama yang menutupi bug).
 
-![alt text](image-28.png)
+![alt text](docs/media/build-deploy/image-28.png)
 
-- [ ] Pastikan APK berasal dari commit `main` terbaru setelah semua pemeriksaan lokal (`tsc`, `expo lint`, `test:forecast`, `test:oauth`, `test:build`, `expo export --platform android`) lulus.
+- [x] Pastikan APK berasal dari commit `main` terbaru setelah semua pemeriksaan lokal (`tsc`, `expo lint`, `test:forecast`, `test:oauth`, `test:build`, `expo export --platform android`) lulus.
 
 pemeriksaan `tsc`,`expo lint`:
 
-![alt text](image-18.png)
+![alt text](docs/media/build-deploy/image-18.png)
 
 pemeriksaan `test:forecast`:
 
-![alt text](image-19.png)
+![alt text](docs/media/build-deploy/image-19.png)
 
 pemeriksaan `test:oauth`:
 
-![alt text](image-20.png)
+![alt text](docs/media/build-deploy/image-20.png)
 
 pemeriksaan `test:build`:
 
-![alt text](image-21.png)
+![alt text](docs/media/build-deploy/image-21.png)
 
 pemeriksaan `expo export --platform android`:
 
-![alt text](image-22.png)
-![alt text](image-23.png)
+![alt text](docs/media/build-deploy/image-22.png)
+![alt text](docs/media/build-deploy/image-23.png)
 
-- [ ] Pastikan perangkat memiliki waktu/tanggal yang benar (untuk validasi token OAuth & agregasi 4 minggu terakhir).
+- [x] Pastikan perangkat memiliki waktu/tanggal yang benar (untuk validasi token OAuth & agregasi 4 minggu terakhir).
 
-![alt text](waktu.jpeg)
+![alt text](docs/media/build-deploy/waktu.jpeg)
 
 ### 4.2 Pengujian Online (Data Real Kantor)
 ---
-- [ ] **Login Email & Kata Sandi:** masuk sebagai akun **Notaris** aktif → diarahkan ke Dashboard Notaris; keluar lalu masuk sebagai **Staf** aktif → diarahkan ke Dashboard Staf (hanya melihat layanan yang ditugaskan).
+- [x] **Login Email & Kata Sandi:** masuk sebagai akun **Notaris** aktif → diarahkan ke Dashboard Notaris; keluar lalu masuk sebagai **Staf** aktif → diarahkan ke Dashboard Staf (hanya melihat layanan yang ditugaskan).
 
 notaris
 
-![alt text](Login_notaris.gif)
+![alt text](docs/media/build-deploy/Login_notaris.gif)
 
 staf
 
-![alt text](login_staff.gif)
+![alt text](docs/media/build-deploy/login_staff.gif)
 ---
-- [ ] **Login Google OAuth (APK):** masuk dengan email staf terdaftar → berhasil kembali ke aplikasi via `kelompok2://auth/callback`; uji batal OAuth → kembali ke Login tanpa spinner menggantung; uji akun Google tidak terdaftar → ditolak dengan pesan jelas.
+- [x] **Login Google OAuth (APK):** masuk dengan email staf terdaftar → berhasil kembali ke aplikasi via `kelompok2://auth/callback`; uji batal OAuth → kembali ke Login tanpa spinner menggantung; uji akun Google tidak terdaftar → ditolak dengan pesan jelas.
 
 Login dengan Google Oauth
 
-![alt text](login_oauth.gif)
+![alt text](docs/media/build-deploy/login_oauth.gif)
 
 uji batal
 
-![alt text](oauth_batal.gif)
+![alt text](docs/media/build-deploy/oauth_batal.gif)
 ---
-- [ ] **Operasional Layanan:** buat layanan baru, buka Detail Layanan, ubah tahap (`change_service_stage`), tambah catatan (`service_notes`), cek durasi & audit log, cek Notifikasi Realtime.
+- [x] **Operasional Layanan:** buat layanan baru, buka Detail Layanan, ubah tahap (`change_service_stage`), tambah catatan (`service_notes`), cek durasi & audit log, cek Notifikasi Realtime.
 
 operasi layanan
 
-![alt text](operasional_layanan.gif)
+![alt text](docs/media/build-deploy/operasional_layanan.gif)
 ---
-- [ ] **Manajemen Jenis Layanan & Staf (Notaris):** tambah/ubah/nonaktifkan jenis layanan; cek daftar staf di Manajemen Staf.
+- [x] **Manajemen Jenis Layanan & Staf (Notaris):** tambah/ubah/nonaktifkan jenis layanan; cek daftar staf di Manajemen Staf.
 
 Manajemen jenis layanan
 
-![alt text](jenis_layanan.gif)
+![alt text](docs/media/build-deploy/jenis_layanan.gif)
 ---
-- [ ] **Laporan & Repertorium:** buka Repertorium, pratinjau laporan, ekspor, dan uji **Ringkasan AI** (cloud) menampilkan label **"Draf AI"** yang bisa disunting.
+- [x] **Laporan & Repertorium:** buka Repertorium, pratinjau laporan, ekspor, dan uji **Ringkasan AI** (cloud) menampilkan label **"Draf AI"** yang bisa disunting.
 
 repertorium dan laporan 
 
-![alt text](repertorium_laporan.gif)
+![alt text](docs/media/build-deploy/repertorium_laporan.gif)
 ---
-- [ ] **Prediksi Akta AI On-Device (Online):** buka `/eksperimen-ai` → strip hijau **`TFLite On-Device · Siap (Online & Offline)`** → tekan **`Sinkron Data`** (mengambil 4 minggu penuh terakhir dari Repertorium + menyimpan cache lokal) → tekan **`Hitung Prediksi`** → cek hasil, badge **`TFLite`**, latensi (`ms`), serta perbandingan **`Naive`** & **`MA-4`**.
+- [x] **Prediksi Akta AI On-Device (Online):** buka `/eksperimen-ai` → strip hijau **`TFLite On-Device · Siap (Online & Offline)`** → tekan **`Sinkron Data`** (mengambil 4 minggu penuh terakhir dari Repertorium + menyimpan cache lokal) → tekan **`Hitung Prediksi`** → cek hasil, badge **`TFLite`**, latensi (`ms`), serta perbandingan **`Naive`** & **`MA-4`**.
 
 Prediksi Akta AI (online)
 
-![alt text](Prediksi_online.gif)
+![alt text](docs/media/build-deploy/Prediksi_online.gif)
 ---
 
 ### 4.3 Pengujian Offline (Mode Pesawat + Wi-Fi Mati)
-- [ ] **Koneksi terputus di tengah sesi:** aktifkan Mode Pesawat + matikan Wi-Fi saat sudah login → tidak ada *crash* maupun pop-up galat jaringan otomatis.
+- [x] **Koneksi terputus di tengah sesi:** aktifkan Mode Pesawat + matikan Wi-Fi saat sudah login → tidak ada *crash* maupun pop-up galat jaringan otomatis.
 
-![alt text](pesawat_tengah.gif)
+![alt text](docs/media/build-deploy/pesawat_tengah.gif)
 ---
-- [ ] **Cold start offline:** tutup paksa aplikasi, lalu buka kembali dalam Mode Pesawat → buka **Prediksi Akta AI (On-Device)** dari kartu utilitas di bawah form Login → status tetap **`TFLite On-Device · Siap`**.
+- [x] **Cold start offline:** tutup paksa aplikasi, lalu buka kembali dalam Mode Pesawat → buka **Prediksi Akta AI (On-Device)** dari kartu utilitas di bawah form Login → status tetap **`TFLite On-Device · Siap`**.
 
-![alt text](ai_offline.gif)
+![alt text](docs/media/build-deploy/ai_offline.gif)
 ---
-- [ ] **Inferensi offline & batas keyakinan:** tekan **`Cache`** atau **`Contoh`** → tekan **`Hitung Prediksi`** → hasil identik dengan saat online, latensi lokal (`ms`). Ubah satu kolom menjadi `15` → peringatan **di luar rentang data latih (`> 11`)** muncul.
+- [x] **Inferensi offline & batas keyakinan:** tekan **`Cache`** atau **`Contoh`** → tekan **`Hitung Prediksi`** → hasil identik dengan saat online, latensi lokal (`ms`). Ubah satu kolom menjadi `15` → peringatan **di luar rentang data latih (`> 11`)** muncul.
 
 offline
 
-![alt text](offline.gif)
+![alt text](docs/media/build-deploy/offline.gif)
 
 online
 
-![alt text](online.gif)
+![alt text](docs/media/build-deploy/online.gif)
 ---
-- [ ] **Kegagalan jujur fitur server saat offline:**
+- [x] **Kegagalan jujur fitur server saat offline:**
   - Coba **Login** saat mode pesawat → muncul pesan jelas *"Koneksi belum berhasil — Periksa koneksi internet Anda, lalu coba masuk lagi."* (tanpa stack trace / hostname Supabase).
 
-![alt text](pemberitahuan_offline.gif)
+![alt text](docs/media/build-deploy/pemberitahuan_offline.gif)
 
   - Coba **pull-to-refresh Layanan / Notifikasi** atau aksi tulis saat mode pesawat → muncul pesan jelas *"Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi."* tanpa crash.
 
-![alt text](layanan_offline.gif)
+![alt text](docs/media/build-deploy/layanan_offline.gif)
 
 ---
-- [ ] **Cek Fallback (Expo Go / Web):** bila dijalankan di Expo Go atau Web, fitur AI secara jujur menampilkan **`Mode Fallback Lokal (On-Device)`** dan tidak mengklaim memakai TFLite native.
+- [x] **Cek Fallback (Expo Go / Web):** bila dijalankan di Expo Go atau Web, fitur AI secara jujur menampilkan **`Mode Fallback Lokal (On-Device)`** dan tidak mengklaim memakai TFLite native.
 
-![alt text](lokal_ai.gif)
+![alt text](docs/media/build-deploy/lokal_ai.gif)
 ---
 ### 4.4 Bukti Dokumentasi UAS (Lampirkan Sebelum Pengumpulan)
-- [] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
+- [x] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
 
-![alt text](image-29.png)
+![alt text](docs/media/build-deploy/image-29.png)
 
-- [done] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
+- [x] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
 
-![alt text](install.jpeg)
+![alt text](docs/media/build-deploy/install.jpeg)
 
 cek koneksi:
 1. online
 
-![alt text](online.gif)
-![alt text](ujionline.gif)
+![alt text](docs/media/build-deploy/online.gif)
+![alt text](docs/media/build-deploy/ujionline.gif)
 
 2. koneksi terputus
-![alt text](pesawat_tengah.gif)
+![alt text](docs/media/build-deploy/pesawat_tengah.gif)
 
 3. mode pesawat
-![alt text](pemberitahuan_offline.gif)
+![alt text](docs/media/build-deploy/pemberitahuan_offline.gif)
 
-- [] **Bukti log perangkat (`adb logcat` / konsol / ringkasan tes lokal):** lampirkan cuplikan log saat model TFLite berhasil dimuat atau penanganan error offline.
+- [x] **Bukti log perangkat (`adb logcat` / konsol / ringkasan tes lokal):** lampirkan cuplikan log saat model TFLite berhasil dimuat atau penanganan error offline.
 
-![alt text](image-24.png)
-![alt text](image-25.png)
-![alt text](image-26.png)
-![alt text](image-27.png)
-> *Slot lampiran bukti tambahan (tangkapan layar Dashboard EAS & log APK final) dapat ditempelkan di sini setelah build APK final UAS selesai dijalankan.*
+![alt text](docs/media/build-deploy/image-24.png)
+![alt text](docs/media/build-deploy/image-25.png)
+![alt text](docs/media/build-deploy/image-26.png)
+![alt text](docs/media/build-deploy/image-27.png)
 
 ---
 
@@ -241,6 +240,6 @@ cek koneksi:
 1. **Profil build mana yang paling dibutuhkan minggu ini — dan kenapa?**
    Profil **`preview` (APK standalone)** adalah yang paling dibutuhkan menjelang penilaian Minggu 14 (7 Desember), karena fitur AI on-device (`weekly-forecast.tflite`), Google OAuth native, dan skenario **mode pesawat / cold start offline** hanya dapat dibuktikan secara jujur melalui APK standalone tanpa Metro. Profil `development` sudah terpakai di fase integrasi OAuth, sementara `production` (AAB) sudah disiapkan di `eas.json` untuk tahap rilis Play Store pasca-UAS.
 2. **Fitur AI kelompokmu diuji lewat apa — Expo Go, dev build, atau APK preview — dan apa yang belum bisa dibuktikan?**
-   Fitur **Prediksi Akta AI On-Device** sudah diuji langsung lewat **APK `preview`** (`58425046`) di perangkat Android nyata pada kondisi online, koneksi terputus di tengah sesi, dan cold start mode pesawat; sedangkan di **Expo Go / Web** sudah diverifikasi jatuh secara aman ke `Mode Fallback Lokal`. Yang masih perlu dibuktikan menjelang demo final adalah **uji instal bersih menyeluruh** pada satu APK `preview` final yang menggabungkan kode terakhir seluruh anggota tim (termasuk fitur **Ringkasan AI Cloud** di tab Laporan saat online vs pesan gagal jelasnya saat offline) serta uji AAB `production` di jalur Closed Testing Google Play pasca-UAS.
+   Fitur **Prediksi Akta AI On-Device** dan **Ringkasan AI Cloud** di tab Laporan sudah diuji menyeluruh lewat **APK `preview` final** (`d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`) dengan skenario instal bersih di perangkat Android nyata — baik saat online, koneksi terputus di tengah sesi, maupun cold start mode pesawat; sedangkan di **Expo Go / Web** sudah diverifikasi jatuh secara jujur ke `Mode Fallback Lokal`. Yang belum dibuktikan sampai saat ini hanyalah jalur distribusi publik Google Play Store (build **AAB `production`** dan **Closed Testing** minimal 12 tester selama 14 hari) yang memang dijadwalkan untuk tahap pasca-UAS.
 3. **Bila build gagal malam sebelum demo, langkah pertama apa yang dilakukan — dan log apa yang dibaca?**
    Langkah pertama adalah **tidak langsung menekan build ulang** (karena kuota EAS Free hanya 15 build/bulan dan build gagal tetap memotong kuota). Baca **baris error pertama** pada log fase yang gagal di **Dashboard EAS Build** (fase *Install dependencies*, *Prebuild/Gradle*, atau *Bundle JS*). Reproduksi masalah JS/TypeScript secara lokal terlebih dahulu lewat `npx tsc --noEmit`, `npx expo lint`, dan `npx expo export --platform android --max-workers 1`. Bila APK berhasil dipasang namun gagal saat runtime, periksa log aplikasi (`[service-store]` / `[forecast]`) atau `adb logcat` untuk menemukan akar masalah, lalu terapkan aturan **satu perubahan → satu tes ulang** sebelum memicu satu build pengganti yang bersih.
