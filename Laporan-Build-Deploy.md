@@ -78,7 +78,7 @@ Gunakan checklist ini setiap kali menguji **APK Preview Final** pada perangkat A
 ### 4.1 Persiapan & Instal Bersih
 - [ ] **Uninstall versi lama NotarisAI** dari HP Android sebelum memasang APK baru (memastikan tidak ada cache/sesi lama yang menutupi bug).
 
-![alt text](install.jpeg)
+![alt text](image-28.png)
 
 - [ ] Pastikan APK berasal dari commit `main` terbaru setelah semua pemeriksaan lokal (`tsc`, `expo lint`, `test:forecast`, `test:oauth`, `test:build`, `expo export --platform android`) lulus.
 
