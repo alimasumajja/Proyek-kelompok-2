@@ -1,8 +1,10 @@
-# Welcome to your Expo app 👋
+# NotarisAI — Aplikasi Expo (`Kelompok2/`)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Direktori ini berisi kode sumber aplikasi mobile **NotarisAI** berbasis Expo (React Native).
 
-## Get started
+> Untuk panduan pengguna, skrip video demo, dan screenshot APK, lihat folder [`docs/`](../docs/USER-GUIDE.md) di root repositori.
+
+## Menjalankan Aplikasi (Development)
 
 1. Install dependencies
 
