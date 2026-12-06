@@ -189,6 +189,9 @@ online
 ---
 ### 4.4 Bukti Dokumentasi UAS (Lampirkan Sebelum Pengumpulan)
 - [] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
+
+![alt text](image-29.png)
+
 - [done] **Bukti instal & demo di perangkat nyata:** 3 GIF di [`Laporan ai.md`](Laporan%20ai.md) (online, koneksi terputus, mode pesawat) + rekaman/screenshot uji instal bersih APK final.
 
 ![alt text](install.jpeg)
