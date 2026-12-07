@@ -56,6 +56,10 @@ Hasil audit langsung perangkat pengembangan (Windows, 4 Desember 2026) dibanding
 | 2026-11-28 | `preview` (APK) | [`58425046-9dfe-4ab2-9cea-4ad28e6a38b3`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/58425046-9dfe-4ab2-9cea-4ad28e6a38b3) | **FINISHED** — Teruji di HP Android nyata: model `weekly-forecast.tflite` (1.120 B) jalan lokal saat online, koneksi terputus, dan mode pesawat tanpa pop-up galat jaringan. |
 | 2026-12-05 | `preview` (APK Final UAS) | [`d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/d5f2f38d-1b99-4b14-9844-8bbe35d79cfc) | **Succeeded** — Build final dari `main` (`b7abc1c`, versi `1.0.0 (1)`, fingerprint `f66bbd4`); teruji instal bersih menyeluruh di HP Android nyata (seluruh fitur online, Ringkasan AI Cloud, mode pesawat, pesan offline jelas, dan TFLite on-device). |
 
+**Distribusi Resmi di GitHub Releases (`v1.0.0`):**
+- **Halaman Rilis & Unduh APK:** [`https://github.com/alimasumajja/Proyek-kelompok-2/releases/tag/v1.0.0`](https://github.com/alimasumajja/Proyek-kelompok-2/releases/tag/v1.0.0)
+- **Arsip Source Code (`.zip`):** [`https://github.com/alimasumajja/Proyek-kelompok-2/archive/refs/tags/v1.0.0.zip`](https://github.com/alimasumajja/Proyek-kelompok-2/archive/refs/tags/v1.0.0.zip)
+
 ### 3.2 Contoh Nyata Debugging dari Log di Perangkat (Satu Perubahan, Satu Tes Ulang)
 1. **Error runtime TFLite di APK Release awal (`ec5b5fed`):**
    - **Log nyata:** `java.net.MalformedURLException: no protocol: src_assets_models_weeklyforecast` dari `HybridAssetLoader` pada `react-native-fast-tflite@3.0.1`.
@@ -188,6 +192,8 @@ online
 ![alt text](docs/media/build-deploy/lokal_ai.gif)
 ---
 ### 4.4 Bukti Dokumentasi UAS (Lampirkan Sebelum Pengumpulan)
+- [x] **Distribusi APK & Source Code (`.zip`) di GitHub Releases:** dipublikasikan pada rilis resmi [`v1.0.0` (`Latest`)](https://github.com/alimasumajja/Proyek-kelompok-2/releases/tag/v1.0.0) beserta arsip [`Source code (zip)`](https://github.com/alimasumajja/Proyek-kelompok-2/archive/refs/tags/v1.0.0.zip).
+
 - [x] **Tangkapan layar Dashboard EAS Build** yang menunjukkan status **FINISHED** untuk APK final (`preview`) beserta Build ID & waktu build.
 
 ![alt text](docs/media/build-deploy/image-29.png)
