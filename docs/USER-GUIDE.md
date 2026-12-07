@@ -1,11 +1,11 @@
 # User Guide — NotarisAI (Kelompok 2)
 
 Versi: 1.0.0 (`version` di `Kelompok2/app.json`)  
-Tanggal: 6 Desember 2026  
+Tanggal: 7 Desember 2026  
 Kelompok: Kelompok 2  
 Anggota:
-1. Avis Budiman Tauadani — 2488010002
-2. Ali Ma'sum Ajjawiyi — 2488010010 
+1. Avis Budiman Tauladani — 2488010002
+2. Ali Ma'sum Ajjawiyi — 2488010010
 3. Noval Adrian — 2488010018
 4. Khaerul Tamam — 2488010023
 5. Kurniawan Aji Saputra Romadhon — 2488010027
@@ -14,7 +14,7 @@ Mata Kuliah: Pemrograman Mobile I
 Dosen: Mohamad Firdaus, M.Kom  
 Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 
-> Panduan ini disusun dari sudut pandang dua pengguna utama **NotarisAI**: **Notaris** dan **Staf**. Acuan pengujian perangkat nyata menggunakan APK **Preview Final** versi `1.0.0 (1)` yang dibangun pada **5 Desember 2026** dari branch `main`, commit `b7abc1c`. Perilaku yang dijelaskan untuk login, layanan, laporan, dan AI mengikuti hasil pengujian pada *Laporan Build, Testing & Deploy – NotarisAI*; jika tampilan APK yang digunakan berbeda, ikuti tampilan aktual aplikasi.
+> Panduan ini disusun dari sudut pandang dua pengguna **NotarisAI**: **Notaris** dan **Staf**. Seluruh tampilan dan screenshot mengacu pada APK **Preview Final** versi `1.0.0 (1)`, dibangun 5 Desember 2026 dari branch `main`, commit `b7abc1c`. Jika tampilan APK yang Anda pakai berbeda, ikuti tampilan aktual aplikasi.
 
 ## Daftar Isi
 
@@ -22,15 +22,17 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 2. Cara Instalasi
 3. Akun & Peran (POV Notaris & POV Staf)
 4. Panduan per Fitur
-   - 4.1 Masuk / Login (Notaris & Staf)
-   - 4.2 Beranda — Pemantauan Operasional (POV Notaris & POV Staf)
-   - 4.3 Layanan — Pencarian, Filter, & Prioritas (POV Notaris & POV Staf)
-   - 4.4 Detail Layanan — Penugasan (POV Notaris) vs Pembaruan Tahap & Asisten AI (POV Staf)
-   - 4.5 Tambah Layanan Baru (POV Notaris & POV Staf)
-   - 4.6 Notifikasi (POV Notaris & POV Staf)
+   - 4.1 Masuk / Login
+   - 4.2 Beranda
+   - 4.3 Layanan — Pencarian, Filter, & Prioritas
+   - 4.4 Detail Layanan — Penugasan (Notaris) dan Pembaruan Tahap & Asisten AI (Staf)
+   - 4.5 Tambah Layanan Baru
+   - 4.6 Notifikasi
    - 4.7 Laporan, Repertorium, & Ringkasan AI
    - 4.8 Prediksi Akta Mingguan (AI On-Device)
-   - 4.9 Profil & Keluar (POV Notaris & POV Staf)
+   - 4.9 Profil & Keluar
+   - 4.10 Manajemen Staf (khusus Notaris)
+   - 4.11 Jenis Layanan (khusus Notaris)
 5. Troubleshooting
 6. FAQ
 7. Changelog
@@ -39,9 +41,18 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 
 ## 1. Pengantar
 
-**NotarisAI** adalah aplikasi manajemen operasional kantor notaris untuk memantau progres berkas dan layanan klien secara terpusat. Aplikasi ini melayani dua sudut pandang pengguna:
-- **POV Notaris (Pemimpin Kantor):** Memantau kondisi operasional kantor secara menyeluruh (berkas aktif, selesai, terlambat, dan kendala), meninjau riwayat audit staf, serta mengatur penugasan staf dan target tanggal penyelesaian.
-- **POV Staf (Pegawai Pelaksana):** Memantau berkas yang ditugaskan, memperbarui tahap pengerjaan, mencatat progres atau kendala lapangan, dan menyusun draf ringkasan dengan Asisten AI.
+**NotarisAI** adalah aplikasi manajemen operasional kantor notaris untuk memantau progres berkas dan layanan klien secara terpusat. Aplikasi melayani dua sudut pandang pengguna:
+
+- **POV Notaris (Pemilik Kantor):** memantau kondisi kantor (layanan aktif, selesai, terlambat, perlu perhatian), meninjau riwayat perubahan, mengatur penugasan dan target, mengelola akun staf dan jenis layanan, serta meninjau dan mengekspor laporan bulanan.
+- **POV Staf (Pegawai Pelaksana):** memantau layanan yang ditugaskan, memperbarui tahap pengerjaan, mencatat progres atau kendala, dan menyusun draf dengan Asisten AI.
+
+Aplikasi memakai dua jenis fitur AI yang berbeda. Jangan tertukar:
+
+| Fitur | Lokasi | Cara kerja | Perlu internet |
+| --- | --- | --- | --- |
+| **Prediksi Akta AI (On-Device)** | Layar Login dan tab Laporan | Model TFLite di perangkat | Tidak (sinkron data perlu internet) |
+| **Ringkasan AI** | Tab Laporan | Layanan cloud, hanya data agregat dikirim | Ya |
+| **Asisten AI** | Detail Layanan | Menyusun draf dari data layanan memakai templat lokal, berlabel **Draf AI** | Tidak |
 
 ---
 
@@ -49,320 +60,393 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 
 ### A. Mendapatkan file APK
 
-1. Minta file APK NotarisAI versi terbaru kepada anggota tim atau unduh dari tautan distribusi resmi yang dibagikan oleh tim.
-2. Pastikan nama file dan versi APK sesuai dengan informasi rilis yang diberikan tim. Jangan memasang APK dari sumber yang tidak dikenal.
-3. Jika file diterima melalui laptop, pindahkan APK ke HP Android atau gunakan emulator Android seperti BlueStacks.
+1. Buka tautan unduhan APK NotarisAI 1.0.0 di **GitHub Releases**: [https://github.com/alimasumajja/Proyek-kelompok-2/releases/tag/v1.0.0].
+2. Alternatif: unduh dari **Google Drive** tim: [https://drive.google.com/drive/folders/17-T5qNHq6iQY-8ZU7rCOM52S2ABElLT_?usp=sharing].
+3. Pastikan nama file berawalan ` NotarisAI-Kelompok2-v1.0.0` dan ukurannya sekitar 145 MB.
+4. Jangan memasang APK dari sumber selain dua tautan di atas.
+5. Jika file diunduh lewat laptop, pindahkan ke HP Android atau gunakan emulator seperti BlueStacks.
 
-### B. Memasang aplikasi di Android
+### B. Memasang di HP Android
 
-1. Buka aplikasi **File/Files** pada perangkat, lalu cari file APK NotarisAI yang sudah diunduh.
-2. Ketuk file APK tersebut untuk memulai proses pemasangan.
-3. Jika Android meminta izin memasang aplikasi dari sumber tersebut, buka pengaturan yang ditampilkan dan aktifkan izin **Izinkan dari sumber ini** hanya untuk aplikasi yang digunakan membuka APK.
-4. Kembali ke proses pemasangan, lalu ketuk **Instal**.
-5. Tunggu sampai proses selesai, kemudian ketuk **Buka**.
-6. Pastikan layar awal/login NotarisAI tampil.
+1. Jika NotarisAI versi lama sudah terpasang, hapus dulu lewat **Pengaturan → Aplikasi → NotarisAI → Copot pemasangan**.
+2. Buka aplikasi **File/Files**, lalu cari file APK NotarisAI.
+3. Ketuk file APK.
+4. Jika Android meminta izin **Pasang aplikasi dari sumber tidak dikenal**, ketuk **Pengaturan**.
+5. Aktifkan izin hanya untuk aplikasi yang Anda pakai membuka APK, lalu kembali.
+6. Ketuk **Instal**.
+7. Setelah selesai, ketuk **Buka**.
+8. Pastikan layar awal NotarisAI (logo "N" dan tulisan "NotarisAI") tampil, lalu berpindah ke layar Login.
+
+> Jika dialog **"Ingin mengupdate aplikasi ini?"** muncul, berarti versi lama belum dihapus. Batalkan, hapus versi lama, lalu ulangi dari langkah 2.
 
 ### C. Memasang di BlueStacks
 
-1. Jalankan BlueStacks dan tunggu sampai halaman utama emulator terbuka.
-2. Seret file APK NotarisAI ke jendela BlueStacks, atau gunakan fitur **Install APK** jika tersedia.
+1. Jalankan BlueStacks dan tunggu halaman utama terbuka.
+2. Seret file APK ke jendela BlueStacks, atau pakai fitur **Install APK**.
 3. Tunggu proses pemasangan selesai.
-4. Buka NotarisAI dari daftar aplikasi BlueStacks.
-5. Pastikan layar awal/login NotarisAI tampil.
+4. Buka NotarisAI dari daftar aplikasi.
+5. Pastikan layar Login tampil.
 
-### D. Izin aplikasi dan hasil pengujian
+### D. Informasi build yang menjadi acuan
 
-1. APK yang menjadi acuan panduan ini adalah **APK Preview Final** NotarisAI versi `1.0.0 (1)`.
-2. Build dibuat pada **5 Desember 2026** melalui EAS Build dengan profil `preview` dan berstatus **Succeeded**.
-3. Build ID: `d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`.
-4. Paket Android: `id.notarisai.kelompok2`.
-5. Laporan pengujian menyatakan APK telah melalui instalasi bersih pada HP Android nyata setelah versi lama dihapus. Bukti instalasi dicantumkan pada `Laporan-Build-Deploy.md` (`docs/media/build-deploy/install.jpeg`).
-6. Saat pertama kali dibuka, ikuti dialog izin yang benar-benar ditampilkan Android. Laporan build tidak merinci daftar izin yang muncul, sehingga panduan ini tidak mencantumkan izin yang belum terverifikasi.
+| Item | Nilai |
+| --- | --- |
+| Profil EAS | `preview` (APK mandiri, tanpa Metro) |
+| Versi | `1.0.0 (1)` |
+| Tanggal build | 5 Desember 2026, status **Succeeded** |
+| Build ID | [`d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/d5f2f38d-1b99-4b14-9844-8bbe35d79cfc) |
+| Paket Android | `id.notarisai.kelompok2` |
+| Perangkat uji | HP Android nyata: [isi merek/tipe dan versi Android] |
+| Bukti instalasi bersih | `docs/media/build-deploy/install.jpeg` |
 
-**Informasi build yang diuji:**
-- Profil: `preview` (APK standalone, tidak membutuhkan Metro).
-- Versi: `1.0.0 (1)`.
-- Tanggal build: 5 Desember 2026.
-- Build ID: [`d5f2f38d-1b99-4b14-9844-8bbe35d79cfc`](https://expo.dev/accounts/novaladriann/projects/Kelompok2/builds/d5f2f38d-1b99-4b14-9844-8bbe35d79cfc).
-- Perangkat: HP Android nyata; tipe perangkat dan versi Android tidak disebutkan dalam laporan.
-- Nama file APK hasil unduhan: tidak disebutkan dalam laporan; gunakan nama file yang diberikan oleh EAS Build.
+Saat pertama dibuka, ikuti dialog izin yang benar-benar ditampilkan Android. Panduan ini tidak mencantumkan izin yang belum terverifikasi.
 
-> **Catatan:** APK `preview` adalah build mandiri untuk pengujian dan demo. Berbeda dari profil `development`, APK `preview` tidak memerlukan Metro bundler yang berjalan di laptop.
+> **Catatan:** APK `preview` berbeda dari APK `development`. APK `development` butuh Metro bundler di laptop dan tidak untuk demo.
 
 ---
 
 ## 3. Akun & Peran (POV Notaris & POV Staf)
 
+NotarisAI **tidak memiliki pendaftaran mandiri**. Akun dibuat oleh Notaris. Kata sandi tidak dicantumkan pada dokumen ini.
+
 | Aspek | POV Notaris | POV Staf |
 | --- | --- | --- |
-| Contoh akun di kode (`ServiceStore`) | `Test Notaris` | `Kurniawan Aji` |
-| Fokus utama | Pengawasan kantor, kontrol keterlambatan, dan penugasan | Eksekusi berkas, pembaruan tahap, dan pencatatan kendala |
-| Ubah penugasan staf (`AssignmentCard`) | **Ya** (`canEdit` aktif) | **Tidak** (tombol ubah penugasan tidak muncul) |
-| Perbarui tahap, catatan, & Asisten AI | **Ya** | **Ya** |
+| **Cara mendapat akun** | Akun Notaris sudah disiapkan oleh pengelola NotarisAI (tim pengembang). | Notaris mendaftarkan staf lewat **Profil → Manajemen Staf → Tambah** (lihat 4.10). |
+| **Cara masuk** | Email + kata sandi, atau **Masuk dengan Google** memakai email yang terdaftar. | Sama. Gunakan email dan kata sandi sementara dari Notaris. |
+| **Yang bisa dilakukan** | Lihat semua layanan, ubah penugasan dan target, perbarui tahap, catat, Asisten AI, kelola staf dan jenis layanan, laporan, Repertorium, Ringkasan AI. | Lihat layanan yang ditugaskan, perbarui tahap, catat progres/kendala, Asisten AI, tambah layanan, Prediksi Akta AI. |
+| **Yang tidak bisa** | — | Mengubah penugasan (muncul lencana **Notaris**), Manajemen Staf, Jenis Layanan (muncul **"Hanya untuk Notaris"**). |
+| Badge di Profil | **Notaris (Pemilik Kantor)** — *Akses Penuh* | **Staf Kantor** — *Akses Operasional* |
 
-### Masuk (Login) — Berlaku untuk Notaris & Staf
-
-**Masuk menggunakan email dan kata sandi**
-1. Buka aplikasi NotarisAI.
-2. Pada layar login, isi kolom **Email** dengan akun Notaris atau Staf yang sudah terdaftar.
-3. Isi kolom **Kata sandi** dengan kata sandi akun tersebut. Jangan mencantumkan kata sandi pada dokumen atau screenshot.
-4. Ketuk tombol **Masuk**.
-5. Pastikan aplikasi mengarahkan pengguna ke Dashboard sesuai perannya.
-
-**Masuk menggunakan Google**
-1. Pada layar login, pilih opsi **Masuk dengan Google**.
-2. Pilih akun Google yang sudah terdaftar sebagai pengguna NotarisAI.
-3. Selesaikan proses autentikasi pada halaman Google.
-4. Setelah proses berhasil, aplikasi akan terbuka kembali.
-5. Pastikan pengguna masuk ke Dashboard sesuai perannya. Akun Google yang belum terdaftar akan ditolak.
-
-**Informasi akun:** Pengujian menggunakan akun Notaris dan Staf yang sudah aktif/terdaftar. Laporan pengujian tidak menjelaskan prosedur pendaftaran mandiri atau detail pihak yang menerbitkan akun. Minta akun uji kepada pengelola/tim NotarisAI. Jangan menuliskan kredensial asli di user guide.
-
-<img src="screenshot/01-login.jpg" alt="Layar Masuk (Login) NotarisAI" height="450" />  
-*Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
-
-> **Hasil pengujian APK Preview Final:** Login email dan kata sandi berhasil diuji untuk akun Notaris dan Staf aktif. Login Google OAuth juga diuji pada APK Android, termasuk skenario pembatalan OAuth dan penolakan akun Google yang belum terdaftar. Proses OAuth kembali ke aplikasi melalui skema `kelompok2://auth/callback`.
+**Aturan akun Google:** email Google harus sudah didaftarkan oleh Notaris. Email yang belum terdaftar ditolak dengan pesan **"Akun belum terdaftar"**.
 
 ---
 
 ## 4. Panduan per Fitur
 
-### 4.1 Masuk / Login
+### 4.1 Masuk / Login (POV Notaris & POV Staf)
 
-- **Tujuan:** Membuka aplikasi dan masuk ke ruang kerja kantor notaris (sebagai Notaris maupun Staf).
-- **Langkah:** Ikuti langkah pada Bagian 3 (*Masuk (Login)*).
-- **Apa yang terlihat:** Layar berpindah ke tab **Beranda** dengan navigasi bawah (*Beranda, Layanan, Tambah, Laporan, Profil*).
-- **Bila gagal:** Periksa koneksi internet, ejaan email, dan status akun. Jika menggunakan Google, pastikan akun Google sudah terdaftar. Saat perangkat offline, login server tidak dapat diselesaikan; aktifkan koneksi internet lalu coba kembali (lihat Bagian 5).
+- **Tujuan:** Masuk ke ruang kerja kantor sesuai peran.
+- **Prasyarat:** Akun sudah didaftarkan (Bagian 3) dan perangkat terhubung ke internet.
+- **Langkah (email dan kata sandi):**
+  1. Buka aplikasi NotarisAI dan tunggu layar Login tampil.
+  2. Isi kolom **Email** (placeholder *"Masukkan email"*).
+  3. Isi kolom **Kata sandi**. Ketuk ikon mata untuk menampilkan atau menyembunyikannya.
+  4. Ketuk **Masuk**.
+- **Langkah (Google):**
+  1. Pada layar Login, ketuk **Masuk dengan Google**.
+  2. Pilih akun Google yang sudah didaftarkan Notaris.
+  3. Selesaikan proses di halaman Google.
+  4. Tunggu aplikasi terbuka kembali (lewat `kelompok2://auth/callback`).
+- **Apa yang terlihat:** Aplikasi membuka tab **Beranda** dengan navigasi bawah *Beranda, Layanan, Tambah, Laporan, Profil*.
+- **Bila gagal:** Baca judul pesan yang tampil dan ikuti tabel di Bagian 5. Contoh: **"Akun belum terdaftar"**, **"Email atau kata sandi tidak sesuai"**, **"Koneksi belum berhasil"**.
+- **Gambar:**
+
+<p><img src="screenshot/01-login.jpg" alt="Layar Masuk NotarisAI" height="450" /></p>
+
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
+
+> **Hasil uji APK Preview Final:** login email dan Google diuji untuk akun Notaris dan Staf, termasuk pembatalan OAuth dan penolakan akun Google yang belum terdaftar.
 
 ### 4.2 Beranda (POV Notaris & POV Staf)
 
 - **Tujuan:**
-  - **POV Notaris:** Memantau ringkasan beban kerja kantor hari ini dan mendeteksi berkas terlambat/berkendala lebih cepat.
-  - **POV Staf:** Melihat pekerjaan prioritas dan target deadline terdekat yang harus segera ditindaklanjuti.
-- **Prasyarat:** Sudah masuk ke aplikasi dan berada di tab **Beranda**.
+  - **Notaris:** memantau ringkasan operasional kantor dan mendeteksi layanan terlambat atau berkendala.
+  - **Staf:** melihat tugas prioritas dan target terdekat.
+- **Prasyarat:** Sudah masuk dan berada di tab **Beranda**.
 - **Langkah:**
-  1. Perhatikan header atas: tanggal hari ini, sapaan pengguna, ikon lonceng notifikasi, dan avatar inisial.
-  2. Ketuk salah satu dari empat kartu ringkasan (**Layanan Aktif**, **Layanan Selesai**, **Terlambat**, atau **Perlu Perhatian**) untuk langsung membuka tab **Layanan** dengan filter yang sesuai.
-  3. Gulir ke seksi **PRIORITAS HARI INI — Perlu Perhatian**, lalu ketuk salah satu kartu layanan atau **"Lihat Semua"**.
-  4. Gulir ke seksi **DEADLINE — Target Terdekat** dan ketuk kartu untuk membuka detail berkas terkait.
-  5. Gulir ke seksi **AKTIVITAS — Aktivitas Terbaru** untuk melihat log pembaruan terakhir dari tim.
-- **Apa yang terlihat:** Kartu ringkasan menampilkan angka jumlah layanan dan otomatis menyaring tab **Layanan** saat diketuk.
+  1. Lihat empat kartu ringkasan: **Layanan Aktif**, **Layanan Selesai**, **Terlambat**, **Perlu Perhatian** (Staf melihat ringkasan tugasnya sendiri).
+  2. Ketuk salah satu kartu untuk membuka tab **Layanan** dengan filter yang sesuai.
+  3. Gulir ke **PRIORITAS HARI INI · Perlu Perhatian**.
+  4. Ketuk **Lihat Semua**, atau ketuk satu kartu layanan.
+  5. Gulir ke **DEADLINE · Target Terdekat** dan ketuk satu kartu.
+  6. Gulir ke **AKTIVITAS · Aktivitas Terbaru** untuk melihat log pembaruan.
+  7. *(Staf)* Ketuk **Catat Layanan** atau **Semua Tugas** untuk jalan pintas.
+- **Apa yang terlihat:** Angka pada kartu sesuai dengan jumlah di tab Layanan. Jika kosong tampil: *"Tidak ada layanan yang perlu perhatian"*, *"Belum ada target mendatang"*, *"Belum ada aktivitas"* (Staf: *"Semua tugas aman"*, *"Belum ada layanan berjalan"*).
 - **Gambar:**
 
-  <img src="screenshot/02-beranda.jpg" alt="Beranda NotarisAI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p><img src="screenshot/02-beranda.jpg" alt="Beranda NotarisAI" height="450" /></p>
 
-- **Bila gagal:** Belum ada hasil pengujian kendala khusus untuk layar Beranda yang dapat dicantumkan. Jika data tidak tampil saat pengujian, catat pesan yang muncul dan langkah pemulihan yang sudah dicoba.
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.* *(Screenshot khusus POV Staf belum tersedia di `docs/screenshot/`)*
+
+- **Bila gagal:** Jika tampil **"Aktivitas gagal dimuat"**, periksa internet lalu tarik layar ke bawah atau buka ulang tab. *(Belum teruji pada APK; lihat Bagian 5, butir 12.)*
 
 ### 4.3 Layanan — Pencarian, Filter, & Prioritas (POV Notaris & POV Staf)
 
 - **Tujuan:**
-  - **POV Notaris:** Menyaring seluruh berkas kantor berdasarkan tahap atau staf penanggung jawab untuk evaluasi.
-  - **POV Staf:** Mencari berkas milik klien tertentu atau memfilter berkas yang menjadi tanggung jawabnya.
+  - **Notaris:** menyaring seluruh layanan kantor menurut tahap, penanggung jawab, atau prioritas.
+  - **Staf:** mencari layanan klien tertentu di antara tugasnya.
 - **Prasyarat:** Berada di tab **Layanan**.
 - **Langkah:**
-  1. Ketik nama klien atau jenis layanan pada kolom pencarian di bagian atas.
-  2. Ketuk ikon filter di sebelah kolom pencarian untuk membuka filter lanjutan berdasarkan **tahap**, **staf**, atau **prioritas**, lalu terapkan.
-  3. Pilih segmen status: **Semua**, **Aktif**, **Selesai**, **Terlambat**, atau **Perlu Perhatian**.
-  4. Ketuk **"Prioritas"** untuk mengurutkan berdasarkan tingkat prioritas, atau ketuk **"Reset"** untuk menghapus seluruh filter.
-  5. Ketuk kartu layanan yang dipilih untuk membuka **Detail Layanan**.
-- **Apa yang terlihat:** Tampil jumlah hasil (`N layanan ditemukan`). Jika kosong, tampil pesan *"Tidak ada layanan ditemukan"* dan tombol **"Tampilkan Semua"**.
+  1. Ketik nama klien atau jenis layanan pada kolom pencarian.
+  2. Pilih segmen: **Semua**, **Aktif**, **Selesai**, **Terlambat**, atau **Perlu Perhatian**.
+  3. Ketuk ikon filter untuk membuka **Filter Layanan**.
+  4. Pilih nilai pada **Tahap Pengerjaan**, **Penanggung Jawab**, atau **Prioritas**.
+  5. Ketuk **Terapkan Filter**.
+  6. Untuk membatalkan, ketuk **Reset Filter** atau **Hapus semua filter**.
+  7. Ketuk satu kartu layanan untuk membuka **Detail Layanan**.
+- **Apa yang terlihat:** Teks *"N layanan ditemukan"* dan urutan **Urut prioritas**. Jika tidak ada hasil: *"Tidak ada layanan ditemukan"*.
 - **Gambar:**
 
-  <img src="screenshot/03-tab-layanan.jpg" alt="Tab Layanan NotarisAI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p><img src="screenshot/03-tab-layanan.jpg" alt="Tab Layanan" height="450" /></p>
 
-- **Bila gagal:** Ketuk **"Reset"** atau **"Tampilkan Semua"** untuk mengembalikan daftar lengkap.
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
 
-### 4.4 Detail Layanan — POV Notaris vs POV Staf
+- **Bila gagal:** Jika hasil kosong, ketuk **Hapus semua filter**. Jika tampil **"Data layanan belum dapat dimuat"**, periksa internet dan buka ulang tab. *(Belum teruji pada APK.)*
 
-- **Tujuan:** Mengelola dan memperbarui satu berkas layanan sesuai kewenangan peran masing-masing.
-- **Prasyarat:** Membuka salah satu kartu layanan dari tab **Beranda** atau **Layanan**.
+### 4.4 Detail Layanan — POV Notaris dan POV Staf
 
-#### A. Langkah POV Staf (Pembaruan Tahap, Catatan Kendala, & Asisten AI)
-1. Buka tab **Ringkasan** pada layar **Detail Layanan**.
-2. Ketuk tombol **"Perbarui Tahap"**.
-3. Pada panel **Perbarui Tahap**, pilih **Jenis perubahan**.
-4. Jika memajukan tahap, pilih tahap berikutnya.
-5. Isi catatan progres. Jika melewati tahap, isi kolom **Alasan wajib**.
-6. Ketuk **"Konfirmasi Perubahan"**.
-7. Buka tab **Catatan** untuk melihat atau menambahkan catatan progres/kendala.
-8. Buka kartu/ikon **Asisten AI** dari lokasi yang tersedia pada layar.
-9. Baca peringatan *"Periksa informasi sensitif"*.
-10. Pilih jenis bantuan (**Ringkas Progres**, **Ringkas Kebutuhan Klien**, **Buat Checklist**, atau **Bantu Susun Narasi**).
-11. Ketuk **"Buat Draf"**.
-12. Baca dan periksa hasil yang berlabel **Draf AI**.
-13. Jika isi sudah diperiksa, ketuk **"Salin"** atau **"Gunakan Draf"**.
+- **Tujuan:** Mengelola satu layanan sesuai kewenangan peran.
+- **Prasyarat:** Membuka satu kartu layanan dari **Beranda** atau **Layanan**. Layar berjudul **Detail Layanan** dengan tab *Ringkasan, Alur Kerja, Catatan, Riwayat*.
 
-#### B. Langkah POV Notaris (Audit Riwayat & Ubah Penugasan Staf)
+#### A. POV Notaris (Audit Riwayat & Ubah Penugasan)
 1. Buka tab **Riwayat**.
-2. Periksa daftar jejak audit perubahan tahap dan catatan yang dibuat oleh staf.
+2. Periksa jejak perubahan tahap dan catatan dari staf.
 3. Kembali ke tab **Ringkasan**.
-4. Buka kartu penugasan.
-5. Ketuk tombol ubah penugasan *(khusus peran **Notaris** — tidak muncul pada peran Staf)*.
-6. Pilih staf penanggung jawab baru.
-7. Pilih target tanggal penyelesaian.
-8. Simpan perubahan.
-9. Jika diperlukan, buka **Asisten AI** untuk menyusun ringkasan progres sebagai bahan evaluasi.
+4. Pada kartu penugasan, ketuk tombol ubah (**Ubah Penugasan & Target**).
+5. Pilih **Penanggung jawab** baru.
+6. Pilih **Target penyelesaian**.
+7. Ketuk **Simpan Perubahan**.
 
-- **Apa yang terlihat:** Setiap pembaruan tahap otomatis berpindah ke tab **Riwayat** dengan notifikasi *"Perubahan berhasil disimpan"*, dan angka progres langsung sinkron di **Beranda** dan **Layanan**.
+#### B. POV Staf (Perbarui Tahap, Catatan, & Asisten AI)
+1. Buka tab **Ringkasan**.
+2. Ketuk **Perbarui Tahap**.
+3. Pada panel **Perbarui Tahap**, pilih **Jenis perubahan**: *Lanjut ke tahap berikutnya*, *Ulangi tahap revisi*, atau *Lewati Proses Pendaftaran*.
+4. Pilih **tahap berikutnya**.
+5. Isi **Catatan progres (opsional)**. Jika melewati tahap, isi kolom **Alasan wajib**.
+6. Ketuk **Konfirmasi Perubahan**.
+7. Buka tab **Catatan**, lalu tambahkan catatan: pilih **Kategori** (*Pembaruan Progres* atau *Kendala*), isi **Catatan**, ketuk **Simpan Catatan**.
+8. Ketuk tombol tindakan untuk membuka sheet **Tindakan Layanan**, lalu ketuk **Buka Asisten AI**.
+9. Baca peringatan **"Periksa informasi sensitif"**.
+10. Pilih jenis bantuan: **Ringkas Progres**, **Ringkas Kebutuhan Klien**, **Buat Checklist**, atau **Bantu Susun Narasi**.
+11. Ketuk **Buat Draf**.
+12. Baca hasil berlabel **Draf AI**.
+13. Jika sudah diperiksa, ketuk **Salin** atau **Gunakan Draf**.
+
+- **Apa yang terlihat:** Setelah **Konfirmasi Perubahan**, tahap layanan berubah dan tercatat di tab **Riwayat**. Setelah catatan disimpan tampil pesan *"Catatan berhasil disimpan"*. Staf tidak melihat tombol ubah penugasan; yang tampil lencana **Notaris**.
 - **Gambar:**
 
-  **POV Notaris (terlihat tombol ubah penugasan staf):**  
-  <img src="screenshot/04a-detail-layanan-notaris.jpg" alt="Detail Layanan POV Notaris" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+**POV Notaris:**
+<p><img src="screenshot/04a-detail-layanan-notaris.jpg" alt="Detail Layanan POV Notaris" height="450" /></p>
 
-  **POV Staf (tombol ubah penugasan tersembunyi; fokus tombol Perbarui Tahap):**  
-  <img src="screenshot/04b-detail-layanan-staf.jpg" alt="Detail Layanan POV Staf" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+**POV Staf:**
+<p><img src="screenshot/04b-detail-layanan-staf.jpg" alt="Detail Layanan POV Staf" height="450" /></p>
 
-  **Panel Perbarui Tahap:**  
-  <img src="screenshot/05-perbarui-tahap.jpg" alt="Panel Perbarui Tahap" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+**Panel Perbarui Tahap:**
+<p><img src="screenshot/05-perbarui-tahap.jpg" alt="Panel Perbarui Tahap" height="450" /></p>
 
-  **Panel Asisten AI & Hasil Draf:**  
-  <img src="screenshot/06a-asisten-ai.jpg" alt="Panel Asisten AI" height="450" />  
-  <img src="screenshot/06b-hasil-asisten-ai.jpg" alt="Hasil Asisten AI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+**Asisten AI dan hasil draf:**
+<p>
+  <img src="screenshot/06a-asisten-ai.jpg" alt="Panel Asisten AI" height="450" />
+  <img src="screenshot/06b-hasil-asisten-ai.jpg" alt="Hasil Asisten AI" height="450" />
+</p>
+
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
 
 - **Bila gagal:**
-  - Tombol **"Konfirmasi Perubahan"** nonaktif jika melewati tahap tanpa mengisi **Alasan wajib**.
-  - Jika pembaruan layanan atau catatan gagal saat offline, sambungkan kembali perangkat ke internet dan ulangi tindakan.
-  - Untuk fitur AI, bedakan Asisten AI pada Detail Layanan dengan Ringkasan AI Cloud pada tab Laporan. Periksa label dan hasil yang ditampilkan pada APK terbaru sebelum menggunakan draf.
+  - **Konfirmasi Perubahan** nonaktif bila tahap dilewati tanpa **Alasan wajib**. Isi alasannya.
+  - Jika pembaruan atau catatan gagal saat offline, muncul *"Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi."* Sambungkan internet lalu ulangi.
+  - **"Anda tidak memiliki akses"** atau **"Layanan tidak ditemukan"**: layanan itu bukan penugasan Anda atau sudah tidak ada. Hubungi Notaris. *(Belum teruji pada APK.)*
 
 ### 4.5 Tambah Layanan Baru (POV Notaris & POV Staf)
 
-- **Tujuan:** Mencatat permohonan layanan klien baru ke dalam sistem kantor.
-- **Prasyarat:** Berada di tab **Tambah** (tombol tengah di bilah bawah).
+- **Tujuan:** Mencatat layanan klien baru.
+- **Prasyarat:** Berada di tab **Tambah** (tombol tengah). Sudah ada minimal satu jenis layanan aktif (4.11) dan satu staf (4.10).
 - **Langkah:**
-  1. Isi **Nama Klien** (wajib `*`).
-  2. Pilih satu chip **Jenis Layanan** (wajib `*`, 8 pilihan jenis akta/layanan).
-  3. Pilih **Penanggung Jawab** dari daftar staf (wajib `*`).
-  4. Pilih **Prioritas** (*Rendah*, *Sedang*, atau *Tinggi*) dan isi **Catatan** awal (opsional).
-  5. Ketuk **"Simpan Layanan"**.
-- **Apa yang terlihat:** Muncul dialog **"Layanan Disimpan"** (*"Layanan baru berhasil dicatat. Nomor layanan akan dibuat otomatis oleh sistem."*). Ketuk **"OK"** untuk menuju tab **Layanan**.
+  1. Isi **Nama klien** (wajib, placeholder *"Masukkan nama lengkap"*).
+  2. Ketuk **Jenis layanan** (wajib) dan pilih satu dari daftar.
+  3. Isi **Tanggal diterima** (wajib).
+  4. Pilih **Penanggung jawab** (wajib, *"Pilih staf"*).
+  5. *(Opsional)* Isi **Kontak klien**.
+  6. *(Opsional)* Isi **Deskripsi singkat kebutuhan**.
+  7. *(Opsional)* Pilih **Prioritas**: *Rendah*, *Normal*, atau *Tinggi*.
+  8. *(Opsional)* Isi **Target penyelesaian**.
+  9. Ketuk **Simpan Layanan**.
+- **Apa yang terlihat:** Pesan singkat *"Layanan berhasil disimpan."* lalu layanan muncul di tab **Layanan**.
 - **Gambar:**
 
-  <img src="screenshot/07-tambah-layanan.jpg" alt="Tambah Layanan NotarisAI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p><img src="screenshot/07-tambah-layanan.jpg" alt="Tambah Layanan" height="450" /></p>
 
-- **Bila gagal:** Kolom wajib yang kosong akan memunculkan pesan merah (*"Nama klien wajib diisi"*, *"Jenis layanan wajib dipilih"*, *"Penanggung jawab wajib dipilih"*).
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
+
+- **Bila gagal:** Kolom wajib kosong menampilkan *"Nama klien wajib diisi"* atau *"Tanggal diterima wajib diisi"*. Jika tampil *"Gagal menyimpan layanan."*, periksa internet lalu ketuk **Simpan Layanan** lagi. Jika daftar **Jenis layanan** kosong, minta Notaris menambahkannya (4.11).
 
 ### 4.6 Notifikasi (POV Notaris & POV Staf)
 
-- **Tujuan:** Melihat pemberitahuan terbaru terkait perubahan atau kendala layanan.
+- **Tujuan:** Melihat pemberitahuan perubahan atau kendala layanan.
+- **Prasyarat:** Sudah masuk.
 - **Langkah:**
-  1. Ketuk ikon lonceng di kanan atas **Beranda**.
-  2. Ketuk baris notifikasi untuk langsung membuka **Detail Layanan** terkait, atau ketuk **"Tandai dibaca"** di kanan atas.
-- **Apa yang terlihat:** Daftar notifikasi tampil; jika kosong, muncul *"Belum ada notifikasi"*.
+  1. Ketuk ikon lonceng di kanan atas **Beranda** (atau **Profil → Notifikasi**).
+  2. Ketuk satu baris notifikasi untuk membuka **Detail Layanan** terkait.
+  3. Ketuk **Tandai dibaca** untuk menandai semua sudah dibaca.
+- **Apa yang terlihat:** Daftar notifikasi; jika kosong tampil *"Belum ada notifikasi"*.
 - **Gambar:**
 
-  <img src="screenshot/08-notifikasi.jpg" alt="Tampilan Notifikasi NotarisAI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p><img src="screenshot/08-notifikasi.jpg" alt="Notifikasi" height="450" /></p>
 
-- **Bila gagal:** Belum ada hasil pengujian kendala khusus pada layar Notifikasi yang dapat dicantumkan. Jika notifikasi tidak tampil atau tidak membuka detail layanan, catat gejala dan hasil uji ulangnya.
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
 
-### 4.7 Laporan, Repertorium, & Ringkasan AI
+- **Bila gagal:** Jika notifikasi tidak muncul, periksa internet lalu buka ulang layar Notifikasi. *(Belum teruji pada APK.)*
 
-- **Tujuan:** Membuka Repertorium, melihat/pratinjau laporan, mengekspor laporan, dan membuat draf ringkasan berbantuan AI.
-- **Prasyarat:** Sudah login dan perangkat terhubung ke internet untuk fitur yang mengambil data dari server atau menggunakan Ringkasan AI Cloud.
+### 4.7 Laporan, Repertorium, & Ringkasan AI (POV Notaris)
+
+- **Tujuan:** Memvalidasi data, melihat Repertorium, meninjau dan mengekspor laporan bulanan, serta membuat draf **Ringkasan AI**.
+- **Prasyarat:** Masuk sebagai **Notaris** dan perangkat online.
 - **Langkah:**
-  1. Ketuk tab **Laporan** pada bilah navigasi bawah.
-  2. Buka bagian **Repertorium** untuk melihat data repertorium yang tersedia.
-  3. Pilih tindakan pratinjau laporan untuk memeriksa isi laporan.
-  4. Gunakan tindakan **Ekspor** jika ingin menyimpan/mengekspor laporan.
-  5. Buka fitur **Ringkasan AI** pada bagian laporan.
-  6. Periksa hasil yang ditampilkan dan pastikan label **Draf AI** terlihat.
-  7. Sunting draf bila diperlukan sebelum digunakan.
-- **Apa yang terlihat:** Repertorium dan pratinjau laporan dapat dibuka; fitur Ringkasan AI Cloud menampilkan hasil sebagai **Draf AI** yang dapat disunting. Hasil AI tetap perlu ditinjau oleh pengguna.
-- **Bila gagal:** Pastikan koneksi internet tersedia. Jika server tidak dapat dijangkau, aplikasi menampilkan pesan offline yang jelas. Coba kembali setelah koneksi pulih.
+  1. Ketuk tab **Laporan**.
+  2. Periksa kartu **Periode Laporan** dan lencana **Laporan Bulanan** (*Validasi Selesai* atau *Validasi Diperlukan*).
+  3. Jika *Validasi Diperlukan*, ketuk **Selesaikan Validasi** dan perbaiki baris pada **Validasi Data**.
+  4. Ketuk jalan pintas **Repertorium**. Cari akta pada kolom *"Cari nomor akta atau pihak terkait"*.
+  5. *(Opsional)* Ketuk **Tambah akta** untuk mencatat akta baru. Periode berstatus **Final** terkunci.
+  6. Kembali, lalu ketuk **Pratinjau** pada **Laporan Bulanan Notaris**.
+  7. Periksa peringatan seperti *"Nomor surat belum diisi"*, lalu ketuk **Isi Nomor** bila perlu.
+  8. Ketuk **Ekspor Laporan**, lalu pilih **Unduh sebagai PDF** atau **Unduh sebagai Word**.
+  9. Kembali ke tab **Laporan**, lalu ketuk **Ringkasan AI**.
+  10. Ketuk **Buat Ringkasan**.
+  11. Periksa hasil berlabel **Draf AI**, lalu ketuk **Salin** atau **Buat Ulang**.
+- **Apa yang terlihat:** Laporan berlencana **Final** atau **Perlu Persetujuan**. Ringkasan AI hanya mengirim data agregat (tertulis *"Hanya data agregat yang dikirim"*) dan hasilnya selalu **Draf AI** yang harus Anda periksa.
 - **Gambar:**
 
-  <img src="screenshot/09-laporan.jpg" alt="Laporan dan Ringkasan AI NotarisAI" height="450" />  
-  <img src="screenshot/09b-repertorium.jpg" alt="Repertorium NotarisAI" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p>
+  <img src="screenshot/09-laporan.jpg" alt="Tab Laporan" height="450" />
+  <img src="screenshot/09b-repertorium.jpg" alt="Repertorium" height="450" />
+</p>
+
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.* *(Screenshot Pratinjau Laporan & Ringkasan AI Cloud belum tersedia di `docs/screenshot/`)*
+
+- **Bila gagal:** Saat offline, Ringkasan AI menampilkan pesan koneksi; sambungkan internet lalu ketuk **Buat Ulang**. Jika tampil **"Ringkasan gagal dibuat"**, ulangi beberapa saat kemudian. Untuk periode **Final**, Notaris dapat meminta perubahan lewat **Minta Revisi** (isi **Catatan revisi**, ketuk **Kirim Permintaan**). *(Hasil uji APK untuk ekspor dan Minta Revisi: [isi].)*
 
 ### 4.8 Prediksi Akta Mingguan (AI On-Device)
 
-- **Tujuan:** Menghasilkan prediksi kebutuhan/volume akta menggunakan model TFLite yang berjalan langsung di perangkat (*on-device*).
-- **Prasyarat:** Gunakan APK Preview Final pada perangkat Android. Model `weekly-forecast.tflite` sudah dibundel di APK. Untuk mengambil data repertorium terbaru, perangkat perlu terhubung ke internet; inferensi dari data cache/contoh dapat dilakukan offline.
+- **Tujuan:** Memperkirakan jumlah akta minggu depan dengan model TFLite yang berjalan di perangkat.
+- **Prasyarat:** APK Preview Final di Android (model `weekly-forecast.tflite` sudah di dalam APK). Online dibutuhkan hanya untuk **Sinkron Data**.
 - **Langkah saat online:**
-  1. Buka fitur **Prediksi Akta AI** melalui kartu utilitas di bawah form Login atau melalui rute `/eksperimen-ai` jika sudah berada di aplikasi.
-  2. Pastikan indikator berwarna hijau menampilkan **TFLite On-Device · Siap (Online & Offline)**.
-  3. Ketuk **Sinkron Data** untuk mengambil data empat minggu penuh terakhir dari Repertorium dan menyimpannya sebagai cache lokal.
+  1. Buka fitur lewat kartu **Prediksi Akta AI (On-Device)** di layar Login, atau tombol **Prediksi Akta AI · On-Device** di tab **Laporan**.
+  2. Pastikan indikator hijau berbunyi **TFLite On-Device · Siap (Online & Offline)**.
+  3. Ketuk **Sinkron Data** untuk mengambil data empat minggu penuh terakhir dari Repertorium sebagai cache lokal.
   4. Ketuk **Hitung Prediksi**.
-  5. Periksa hasil prediksi, badge **TFLite**, latensi dalam `ms`, serta pembanding **Naive** dan **MA-4**.
+  5. Periksa hasil, lencana **TFLite · X ms**, serta pembanding **Minggu Lalu (Naive)** dan **Rata-rata 4 Mgg (MA-4)**.
 - **Langkah saat offline:**
-  1. Aktifkan Mode Pesawat atau matikan Wi-Fi.
-  2. Buka kembali aplikasi. Fitur Prediksi Akta AI dapat dibuka dari kartu utilitas di bawah form Login.
-  3. Pilih **Cache** atau **Contoh** sebagai sumber data.
+  1. Aktifkan Mode Pesawat.
+  2. Buka kartu **Prediksi Akta AI (On-Device)** di layar Login.
+  3. Pilih sumber **Cache** atau **Contoh**.
   4. Ketuk **Hitung Prediksi**.
-  5. Periksa hasil prediksi dan latensi lokal. Model tetap dapat melakukan inferensi tanpa koneksi internet selama data cache/contoh tersedia.
-- **Apa yang terlihat:** Status model menunjukkan **TFLite On-Device · Siap**; hasil prediksi menampilkan badge **TFLite**, latensi, dan pembanding Naive serta MA-4. Laporan pengujian juga mencatat peringatan jika nilai input berada di luar rentang data latih, misalnya nilai `15` ketika batas yang dilaporkan adalah `> 11`.
-- **Bila gagal:** Pastikan status model sudah **Siap**. Jika data terbaru belum tersedia saat offline, gunakan pilihan **Cache** atau **Contoh**. Jika indikator model tidak siap, catat pesan yang muncul dan laporkan kepada tim pengembang.
-- **Catatan:** Fitur prediksi ini berjalan lokal pada perangkat. Berbeda dari **Ringkasan AI Cloud** pada bagian Laporan yang memerlukan koneksi server.
+  5. Periksa hasil; tampil petunjuk *"Sedang offline — memakai cache Repertorium lokal / input manual"*.
+- **Apa yang terlihat:** Hasil prediksi, lencana **TFLite** dengan latensi `ms`, dan dua pembanding. Nilai input di luar rentang data latih (contoh uji: `15`, batas `> 11`) menampilkan peringatan.
+- **Bila gagal:**
+  - Status **Menyiapkan model TFLite…** terus tampil: tutup dan buka kembali aplikasi.
+  - Status **Mode Fallback Lokal (On-Device)** (terjadi di Expo Go dan Web): hasil memakai hitungan cadangan; pasang APK `preview` untuk model TFLite asli. Lencana berubah menjadi **Fallback · X ms**.
+  - Ketuk **Batalkan** bila perhitungan terlalu lama, lalu **Hitung Prediksi** lagi.
+- **Catatan:** Berbeda dari **Ringkasan AI** yang butuh server.
 - **Gambar:**
 
-  <img src="screenshot/11-prediksi-akta-mingguan.jpg" alt="Prediksi Akta Mingguan AI On-Device" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p><img src="screenshot/11-prediksi-akta-mingguan.jpg" alt="Prediksi Akta Mingguan" height="450" /></p>
+
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
 
 ### 4.9 Profil & Keluar (POV Notaris & POV Staf)
 
-- **Tujuan:** Melihat informasi akun yang aktif, menu pengaturan, dan keluar dari sesi.
+- **Tujuan:** Melihat akun aktif, membuka menu, dan keluar dari sesi.
+- **Prasyarat:** Sudah masuk.
 - **Langkah:**
   1. Ketuk tab **Profil**.
-  2. Periksa kartu identitas yang menampilkan nama, peran, email, dan badge **"Akses Penuh"**.
-  3. Perhatikan seksi **PENGATURAN** (misalnya *Manajemen Staf*, *Hak Akses*, *Notifikasi*, atau *Bantuan* jika tersedia pada APK yang digunakan).
-  4. Ketuk **"Keluar"**.
-  5. Pastikan aplikasi kembali ke layar login.
-- **Apa yang terlihat:** Kartu profil dan daftar menu pengaturan tampil. Setelah tombol **"Keluar"** ditekan, layar login ditampilkan kembali.
-- **Bila gagal:** Jika menu pengaturan tidak membuka halaman baru, catat nama menu dan perilaku yang muncul. Laporan Build, Testing & Deploy tidak merinci hasil pengujian khusus untuk halaman Profil, sehingga perilakunya perlu dicocokkan langsung dengan APK Preview Final. Jika tombol **"Keluar"** tidak mengembalikan aplikasi ke layar login, catat gejala dan laporkan kepada tim pengembang.
+  2. Periksa kartu identitas: **Notaris (Pemilik Kantor)** berlencana *Akses Penuh*, atau **Staf Kantor** berlencana *Akses Operasional*.
+  3. Periksa kartu ringkasan (Notaris: *Berjalan, Terlambat, Selesai, Staf aktif*; Staf: *Ditangani, Terlambat, Selesai*).
+  4. *(Notaris)* Ketuk **Manajemen Staf** (lihat 4.10).
+  5. Ketuk **Notifikasi** untuk membuka daftar notifikasi.
+  6. Ketuk **Keluar**.
+  7. Pada dialog **Keluar dari akun?**, ketuk **Ya, Keluar**.
+- **Apa yang terlihat:** Aplikasi kembali ke layar Login. Menu **Manajemen Staf** hanya muncul untuk Notaris.
+- **Bila gagal:** Jika **Keluar** tidak mengembalikan ke Login, tutup paksa aplikasi lalu buka ulang. *(Belum teruji pada APK.)*
 - **Gambar:**
 
-  **POV Notaris:**  
-  <img src="screenshot/10a-profil-notaris.jpg" alt="Tab Profil POV Notaris" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+<p>
+  <img src="screenshot/10a-profil-notaris.jpg" alt="Profil Notaris" height="450" />
+  <img src="screenshot/10b-profil-staf.jpg" alt="Profil Staf" height="450" />
+</p>
 
-  **POV Staf:**  
-  <img src="screenshot/10b-profil-staf.jpg" alt="Tab Profil POV Staf" height="450" />  
-  *Acuan build: APK Preview Final versi 1.0.0 (versionCode 1), 5 Desember 2026.*
+*Acuan build: APK Preview Final 1.0.0 (1), 5 Desember 2026.*
+
+### 4.10 Manajemen Staf (POV Notaris)
+
+- **Tujuan:** Mendaftarkan, mengubah, dan menonaktifkan akun staf. Ini satu-satunya cara staf mendapat akun.
+- **Prasyarat:** Masuk sebagai **Notaris** dan online. Staf yang membuka layar ini melihat *"Hanya untuk Notaris"*.
+- **Langkah:**
+  1. Buka **Profil → Manajemen Staf**.
+  2. Ketuk **Tambah** (atau **Tambah Staf** jika daftar kosong: *"Belum ada staf"*).
+  3. Isi **Nama staf** (wajib).
+  4. Isi **Email** (wajib). Email ini juga dipakai untuk **Masuk dengan Google**.
+  5. *(Opsional)* Isi **Username**.
+  6. Isi **Kata sandi sementara** (untuk login pertama). Sampaikan ke staf lewat jalur pribadi, jangan dicatat di dokumen.
+  7. Ketuk **Tambah Staf**.
+  8. Untuk mengubah, ketuk satu staf, ubah data, lalu ketuk **Simpan Perubahan**.
+  9. Untuk mencabut akses, ketuk satu staf lalu **Nonaktifkan Staf** (dan **Aktifkan Staf** untuk mengaktifkan lagi).
+- **Apa yang terlihat:** Staf baru muncul di daftar dan dapat dipilih sebagai **Penanggung jawab**. Staf nonaktif mendapat pesan **"Akses akun dinonaktifkan"** saat login.
+- **Gambar:**
+
+*(Screenshot Manajemen Staf belum tersedia di `docs/screenshot/`)*
+
+- **Bila gagal:** Jika staf gagal dibuat, periksa email (belum dipakai akun lain) dan koneksi internet, lalu ulangi. *(Belum teruji pada APK.)*
+
+### 4.11 Jenis Layanan (POV Notaris)
+
+- **Tujuan:** Mengelola jenis layanan yang muncul pada form **Tambah Layanan** (misalnya akta fidusia).
+- **Prasyarat:** Masuk sebagai **Notaris**. Staf melihat *"Hanya untuk Notaris"*.
+- **Langkah:**
+  1. Buka tab **Layanan**.
+  2. Ketuk ikon pengaturan **Kelola jenis layanan** di header.
+  3. Ketuk **Tambah jenis layanan**.
+  4. Isi **Nama jenis layanan** (contoh: *Akta Fidusia*).
+  5. Ketuk **Simpan Jenis Layanan**.
+  6. Untuk menyembunyikan jenis yang tidak dipakai, buka jenis tersebut lalu nonaktifkan.
+- **Apa yang terlihat:** Jenis aktif muncul di form **Tambah Layanan**. Jenis nonaktif tidak muncul di form, sedangkan layanan lama tidak berubah.
+- **Gambar:**
+
+*(Screenshot Kelola Jenis Layanan belum tersedia di `docs/screenshot/`)*
+
+- **Bila gagal:** Jenis yang sudah dipakai layanan tidak bisa dihapus (*"Tidak dapat dihapus"*). Nonaktifkan saja.
 
 ---
 
 ## 5. Troubleshooting
 
-| Gejala | Penyebab yang mungkin | Perbaikan |
-| --- | --- | --- |
-| Login gagal atau tidak dapat masuk | Perangkat tidak terhubung ke internet, email/kata sandi salah, atau akun belum terdaftar | Periksa koneksi, pastikan email benar, dan gunakan akun yang sudah aktif. Coba kembali setelah koneksi pulih. |
-| Login Google kembali ke halaman login | Proses OAuth dibatalkan atau akun Google belum terdaftar | Ulangi proses Google OAuth dan pilih akun yang terdaftar. Jika tidak ingin melanjutkan, batalkan proses dan masuk menggunakan metode lain yang tersedia. |
-| Muncul pesan tidak ada koneksi internet saat membuka Layanan/Notifikasi atau melakukan aksi tulis | Fitur tersebut membutuhkan koneksi ke server | Aktifkan Wi-Fi/data seluler, lalu ulangi tindakan. Pesan yang diuji: **"Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi."** |
-| Login dicoba saat mode pesawat | Autentikasi server membutuhkan koneksi internet | Matikan Mode Pesawat atau sambungkan ke internet, kemudian coba login kembali. |
-| Prediksi Akta AI tidak dapat mengambil data terbaru | Perangkat offline atau sinkronisasi ke Repertorium belum berhasil | Sambungkan ke internet lalu ketuk **Sinkron Data**. Jika ingin mencoba inferensi offline, pilih **Cache** atau **Contoh**. |
-| Status TFLite belum menunjukkan **Siap** | Model on-device belum berhasil dimuat | Tutup dan buka kembali aplikasi. Jika masalah tetap terjadi, catat pesan/status yang tampil dan laporkan kepada tim pengembang. |
-| Nilai input prediksi berada di luar rentang data latih | Nilai yang dimasukkan melampaui rentang data yang digunakan model | Periksa kembali nilai input. Laporan pengujian mencatat contoh peringatan ketika nilai `15` berada di luar rentang data latih (`> 11`). |
-| APK development meminta koneksi Metro | Profil `development` memerlukan Metro bundler; APK `preview` tidak | Untuk demo/pengujian mandiri, gunakan APK profil `preview`. Jika memang menguji development build, jalankan Metro sesuai konfigurasi proyek. |
-| Draf Ringkasan AI tidak muncul saat offline | Ringkasan AI Cloud membutuhkan koneksi server | Sambungkan ke internet dan ulangi pembuatan draf. Periksa serta sunting hasil AI sebelum digunakan. |
+Kolom **Status** menunjukkan apakah perbaikan sudah diuji pada APK: **Teruji** (tercatat di *Laporan Build, Testing & Deploy*) atau **Belum teruji**.
 
-**Catatan pengujian offline:** Laporan pengujian menyatakan aplikasi tidak mengalami crash maupun pop-up galat jaringan otomatis saat koneksi terputus di tengah sesi atau saat *cold start* offline. Fitur yang membutuhkan server tetap menampilkan pesan offline yang jelas, sedangkan inferensi TFLite dapat berjalan dengan data cache/contoh.
+| No | Gejala | Penyebab yang mungkin | Perbaikan | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Login gagal: **"Email atau kata sandi tidak sesuai"** | Email atau kata sandi salah | Periksa ejaan. Bila lupa kata sandi, minta Notaris menyiapkan ulang akun (aplikasi tidak punya "Lupa password"). | Belum teruji |
+| 2 | **"Akun belum terdaftar"** atau **"Gunakan email kantor yang terdaftar"** saat Masuk dengan Google | Email Google belum didaftarkan Notaris | Minta Notaris menambahkan email itu di Manajemen Staf, lalu coba lagi. | Teruji |
+| 3 | **"Login belum dilanjutkan"** atau layar kembali ke Login setelah Google | Proses OAuth dibatalkan | Ketuk **Masuk dengan Google** lagi dan selesaikan sampai akhir. | Teruji |
+| 4 | Login Google gagal di Expo Go | Expo Go memblokir redirect `exp://` | Gunakan APK `preview` (redirect `kelompok2://auth/callback`). | Teruji |
+| 5 | **"Koneksi belum berhasil"** atau *"Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi."* | Perangkat offline atau Mode Pesawat aktif | Nyalakan Wi-Fi/data, matikan Mode Pesawat, ulangi. Aplikasi tidak crash dan tidak memunculkan pop-up galat berulang. | Teruji |
+| 6 | **"Akses akun dinonaktifkan"** | Notaris menonaktifkan akun staf | Hubungi Notaris untuk mengaktifkan kembali. | Belum teruji |
+| 7 | **"Terlalu banyak percobaan"** | Terlalu sering salah login | Tunggu beberapa menit, lalu coba lagi. | Belum teruji |
+| 8 | APK gagal terpasang atau muncul **"Ingin mengupdate aplikasi ini?"** | Versi lama masih terpasang atau izin sumber tidak dikenal belum aktif | Hapus NotarisAI lama, aktifkan izin sumber tidak dikenal, pasang ulang (Bagian 2B). | Teruji (instalasi bersih) |
+| 9 | Aplikasi minta server Metro / layar merah di perangkat | APK `development` yang terpasang | Pasang APK `preview`. Untuk BlueStacks dengan `development`, jalankan `adb reverse tcp:8081 tcp:8081`. | Teruji |
+| 10 | Status TFLite tidak **Siap**, atau tampil **Mode Fallback Lokal (On-Device)** | Model belum termuat, atau aplikasi berjalan di Expo Go/Web | Tutup dan buka aplikasi; gunakan APK `preview`. Perbaikan pemuatan aset model sudah diterapkan pada build ini. | Teruji |
+| 11 | Prediksi tidak bisa mengambil data terbaru | Offline atau **Sinkron Data** belum berhasil | Online lalu ketuk **Sinkron Data**; atau pilih **Cache**/**Contoh** untuk uji offline. | Teruji |
+| 12 | **"Aktivitas gagal dimuat"**, **"Data layanan belum dapat dimuat"** atau **"Ringkasan gagal dibuat"** | Server tidak terjangkau sesaat | Periksa internet, buka ulang tab, atau ketuk **Buat Ulang**. | Belum teruji |
+| 13 | Peringatan nilai input di luar rentang data latih | Nilai input terlalu jauh dari data latih (contoh: `15`, batas `> 11`) | Periksa kembali nilai input. | Teruji |
 
 ---
 
 ## 6. FAQ
 
-1. **Apa perbedaan utama penggunaan aplikasi bagi Notaris dan Staf?**  
-   Notaris berfokus pada pemantauan operasional kantor, pengelolaan jenis layanan/staf, serta peninjauan laporan dan riwayat. Staf berfokus pada layanan yang ditugaskan, pembaruan progres, dan pencatatan kendala. Hak akses yang tampil mengikuti peran akun.
-2. **Apakah aplikasi membutuhkan koneksi internet?**  
-   Ya, untuk login, sinkronisasi data layanan/repertorium, notifikasi dan fitur server seperti Ringkasan AI Cloud. Namun, Prediksi Akta AI menggunakan model TFLite on-device dan dapat melakukan inferensi offline menggunakan data cache atau contoh.
-3. **Apakah Prediksi Akta AI sama dengan Ringkasan AI?**  
-   Tidak. Prediksi Akta AI berjalan langsung di perangkat menggunakan model TFLite. Ringkasan AI pada bagian Laporan merupakan fitur cloud yang membutuhkan koneksi internet.
-4. **Apakah draf AI boleh langsung dipakai tanpa dibaca?**  
-   Tidak. Hasil AI ditampilkan sebagai **Draf AI** dan perlu diperiksa serta disunting agar sesuai dengan kondisi dan informasi yang benar sebelum digunakan.
-5. **Bagaimana cara mendapatkan akun Notaris atau Staf?**  
-   Gunakan akun yang sudah didaftarkan oleh pengelola NotarisAI. Laporan pengujian tidak menjelaskan alur pendaftaran mandiri; hubungi pengelola/tim untuk memperoleh akun uji.
-6. **Bagaimana cara memperbarui aplikasi?**  
-   Pasang APK terbaru yang dibagikan oleh tim/pengelola. Pastikan versi dan sumber unduhan sesuai informasi rilis. Build acuan panduan ini adalah versi `1.0.0 (1)` tanggal 5 Desember 2026.
-7. **Apakah aplikasi sudah tersedia di Google Play Store?**  
-   Belum berdasarkan laporan build. APK Preview Final digunakan untuk pengujian dan demo UAS. Jalur AAB production dan Closed Testing Google Play direncanakan setelah UAS.
+1. **Apa beda penggunaan bagi Notaris dan Staf?**  
+   Notaris memantau seluruh kantor, mengatur penugasan, staf, jenis layanan, dan laporan. Staf mengerjakan layanan yang ditugaskan: memperbarui tahap, mencatat progres atau kendala. Menu yang tampil mengikuti peran akun.
+2. **Bagaimana cara mendapat akun?**  
+   Tidak ada pendaftaran mandiri. Akun staf dibuat oleh Notaris di **Profil → Manajemen Staf**. Akun Notaris disiapkan oleh pengelola NotarisAI.
+3. **Saya lupa kata sandi. Bagaimana?**  
+   Aplikasi tidak memiliki fitur "Lupa password". Hubungi Notaris.
+4. **Apakah aplikasi butuh internet?**  
+   Ya, untuk login, data layanan, notifikasi, laporan, dan Ringkasan AI. Pengecualian: **Prediksi Akta AI** tetap berjalan offline memakai cache atau contoh.
+5. **Apakah Prediksi Akta AI sama dengan Ringkasan AI dan Asisten AI?**  
+   Tidak. Prediksi Akta AI berjalan di perangkat dengan model TFLite. Ringkasan AI adalah layanan cloud di tab Laporan. Asisten AI ada di Detail Layanan dan menyusun draf catatan.
+6. **Apakah draf AI boleh langsung dipakai?**  
+   Tidak. Semua hasil berlabel **Draf AI** harus dibaca dan disunting. Jangan memasukkan informasi sensitif klien yang tidak perlu.
+7. **Bagaimana cara memperbarui aplikasi?**  
+   Hapus versi lama, lalu pasang APK terbaru dari GitHub Releases atau Google Drive tim (Bagian 2).
+8. **Apakah sudah ada di Google Play Store?**  
+   Belum. APK Preview Final dipakai untuk pengujian dan demo UAS. Jalur AAB production direncanakan setelah UAS.
 
 ---
 
@@ -370,4 +454,5 @@ Universitas Islam Negeri Siber Syekh Nurjati Cirebon
 
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
-| 1.0.0 | 6 Desember 2026 | Penyusunan User Guide berdasarkan pengujian APK Preview Final NotarisAI versi 1.0.0 (versionCode 1), build 5 Desember 2026 dari commit `b7abc1c`; mencakup login email/Google, operasional layanan, Repertorium dan Ringkasan AI Cloud, serta Prediksi Akta AI on-device. |
+| 1.0.0 | 7 Desember 2026 | Revisi User Guide: Bagian 2 berisi tautan APK (GitHub Releases dan Google Drive); Bagian 3 memuat cara mendapat akun, cara masuk, dan hak tiap peran; panduan Manajemen Staf dan Jenis Layanan; form Tambah Layanan disesuaikan; Troubleshooting 13 butir dengan status uji; FAQ diperbarui. |
+| 1.0.0 | 6 Desember 2026 | Penyusunan User Guide dari pengujian APK Preview Final 1.0.0 (1), build 5 Desember 2026, commit `b7abc1c`: login email/Google, layanan, Repertorium, Ringkasan AI Cloud, Prediksi Akta AI on-device. |
