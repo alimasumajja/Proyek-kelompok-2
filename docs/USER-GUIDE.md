@@ -65,6 +65,7 @@ Aplikasi memakai dua jenis fitur AI yang berbeda. Jangan tertukar:
 3. Pastikan nama file berawalan ` NotarisAI-Kelompok2-v1.0.0` dan ukurannya sekitar 145 MB.
 4. Jangan memasang APK dari sumber selain dua tautan di atas.
 5. Jika file diunduh lewat laptop, pindahkan ke HP Android atau gunakan emulator seperti BlueStacks.
+6. Video Demo Aplikasi: [https://youtu.be/CoAbPQBgSxU?si=va4nfYr5NpkKUzB1]
 
 ### B. Memasang di HP Android
 
